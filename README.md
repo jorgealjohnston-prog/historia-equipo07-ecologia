@@ -10,4 +10,4 @@ Hallazgo principal: Portoviejo recolectó más que cualquier otra ciudad, con 54
 
 Historia en Tableau: Ver historia(https://public.tableau.com/app/profile/jorge.johnston/viz/historia_equipo07_ecologia/Dashboard1)
 
-Dashboard hecho con IA: https://jorgealjohnston-prog.github.io/historia-equipo07-ecologia/
+Dashboard hecho con IA: 
