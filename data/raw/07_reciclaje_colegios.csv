@@ -1,0 +1,645 @@
+id_registro,fecha,colegio,ciudad,curso,material,kg_recolectados,estudiantes_participantes,campana_activa
+R0205,2026-06-12,U.E. Río Tomebamba,Cuenca,9no,Orgánico,,22,No
+R0193,2026-06-12,U.E. Los Ceibos,Guayaquil,2do BGU,Papel y cartón,6.2,35,No
+R0115,2026-05-22,U.E. Valle Sur,Loja,1ro BGU,Plástico,4.7,32,No
+R0565,2026-09-04,U.E. Valle Sur,Loja,1ro BGU,Vidrio,0.9,36,Sí
+R0229,2026-06-19,U.E. Los Ceibos,Guayaquil,9no,Vidrio,0.1,21,Sí
+R0496,2026-08-21,U.E. Río Tomebamba,Cuenca,3ro BGU,Vidrio,3.0,31,No
+R0075,2026-05-15,U.E. Valle Sur,Loja,1ro BGU,Papel y cartón,3.8,25,Sí
+R0192,2026-06-12,U.E. Los Ceibos,Guayaquil,8vo,Papel y cartón,7.6,38,No
+R0228,2026-06-19,U.E. Los Ceibos,Guayaquil,8vo,Papel y cartón,7.8,37,No
+R0535,2026-08-28,u.e. valle sur,Loja,2do BGU,Vidrio,4.3,20,No
+R0114,22/05/2026,Colegio Brisas del Mar,Portoviejo,3ro BGU,Orgánico,5.5,6,No
+R0480,2026-08-14,U.E. Valle Sur,Loja,1ro BGU,Vidrio,,16,No
+R0547,2026-09-04,Colegio Monte Verde,Quito,10mo,Papel y cartón,8.5,30,Sí
+R0531,2026-08-28,Colegio Brisas del Mar,Portoviejo,1ro BGU,Vidrio,4.7,9,No
+R0042,2026-05-15,U.E. Los Ceibos,Guayaquil,8vo,Orgánico,6.4,30,No
+R0154,2026-05-29,Colegio Puerto Bonito,Machala,1ro BGU,Vidrio,0.6,7,No
+R0595,2026-09-11,U.E. Valle Sur,Loja,3ro BGU,Plástico,6.3,31,No
+R0149,2026-05-29,U.E. Valle Sur,Loja,1ro BGU,Vidrio,2.8,40,No
+R0445,2026-08-07,Colegio Brisas del Mar,Portoviejo,10mo,Plástico,4.7,18,Sí
+R0461,2026-08-07,Colegio Puerto Bonito,Machala,8vo,Orgánico,8.6,8,Sí
+R0508,2026-08-21,Colegio Puerto Bonito,Machala,9no,Papel y cartón,7.5,19,No
+R0081,2026-05-15,Colegio Puerto Bonito,Machala,3ro BGU,Plástico,3.0,19,Sí
+R0033,2026-05-08,Colegio Puerto Bonito,Machala,8vo,,,25,Sí
+R0117,2026-05-22,U.E. Valle Sur,Loja,9no,Papel y cartón,5.1,39,No
+R0470,2026-08-14,Colegio Monte Verde,Quito,9no,Latas,2.4,12,No
+R0201,2026-06-12,Colegio Monte Verde,Quito,10mo,Orgánico,7.3,31,No
+R0089,2026-05-15,Colegio Puerto Bonito,Machala,10mo,Orgánico,"5,3",5,Sí
+R0215,2026-06-12,U.E. Valle Sur,Loja,10mo,Vidrio,0.2,19,No
+R0112,2026-05-22,Colegio Brisas del Mar,Portoviejo,2do BGU,Latas,0.1,18,Sí
+R0009,2026-05-08,Colegio Monte Verde,Quito,8vo,plástico,5.3,11,No
+R0147,2026-05-29,U.E. Valle Sur,Loja,8vo,Vidrio,2.0,40,Sí
+R0584,2026-09-11,U.E. Río Tomebamba,Cuenca,8vo,Papel y cartón,9.9,31,Sí
+R0066,2026-05-15,Colegio Brisas del Mar,Portoviejo,2do BGU,Latas,0.9,24,No
+R0219,2026-06-12,Colegio Puerto Bonito,Machala,10mo,Papel y cartón,6.9,40,No
+R0014,2026-05-08,Colegio Monte Verde,Quito,3ro BGU,Vidrio,3.5,5,Sí
+R0593,2026-09-11,Colegio Brisas del Mar,Portoviejo,3ro BGU,Latas,1.0,34,Sí
+R0273,2026-06-26,Colegio Monte Verde,Quito,10mo,Orgánico,9.3,14,Sí
+R0526,2026-08-28,U.E. Río Tomebamba,Cuenca,10mo,Vidrio,2.1,11,Sí
+R0045,2026-05-15,U.E. Los Ceibos,Guayaquil,1ro BGU,Orgánico,9.0,23,No
+R0029,2026-05-08,U.E. Valle Sur,Loja,1ro BGU,Latas,1.9,27,Sí
+R0524,2026-08-28,U.E. Río Tomebamba,Cuenca,3ro BGU,Plástico,5.2,14,No
+R0150,2026-05-29,U.E. Valle Sur,Loja,8vo,Latas,0.1,34,Sí
+R0183,2026-06-05,Colegio Brisas del Mar,Portoviejo,8vo,Latas,3.0,37,No
+R0371,2026-07-17,Colegio Puerto Bonito,Machala,2do BGU,Latas,0.8,8,Sí
+R0415,2026-07-31,U.E. Río Tomebamba,Cuenca,2do BGU,Plástico,3.8,8,No
+R0635,2026-09-18,Colegio Puerto Bonito,Machala,3ro BGU,Latas,0.1,33,No
+R0281,2026-06-26,Colegio Brisas del Mar,Portoviejo,8vo,Vidrio,0.6,35,Sí
+R0194,2026-06-12,U.E. Los Ceibos,Guayaquil,8vo,Vidrio,0.6,36,No
+R0577,2026-09-11,Colegio Monte Verde,Quito,9no,Vidrio,2.9,22,Sí
+R0484,2026-08-14,Colegio Puerto Bonito,Machala,9no,Vidrio,0.4,23,No
+R0592,2026-09-11,Colegio Brisas del Mar,Portoviejo,2do BGU,Latas,"2,6",10,Sí
+R0233,2026-06-19,Colegio Monte Verde,Quito,3ro BGU,Plástico,5.4,6,No
+R0210,2026-06-12,Colegio Brisas del Mar,Portoviejo,3ro BGU,Papel y cartón,6.1,7,Sí
+R0016,2026-05-08,U.E. Río Tomebamba,Cuenca,8vo,Plástico,,31,Sí
+R0454,2026-08-07,U.E. Valle Sur,Loja,2do BGU,Papel y cartón,5.5,11,Sí
+R0314,2026-07-10,U.E. Los Ceibos,Guayaquil,9no,Papel y cartón,4.3,35,No
+R0146,2026-05-29,U.E. Valle Sur,Loja,8vo,Papel y cartón,6.5,22,Sí
+R0041,2026-05-15,U.E. Los Ceibos,Guayaquil,1ro BGU,Latas,0.1,13,Sí
+R0576,2026-09-11,U.E. Los Ceibos,Guayaquil,2do BGU,Latas,0.1,12,Sí
+R0105,22/05/2026,U.E. Río Tomebamba,Cuenca,3ro BGU,Vidrio,0.1,40,No
+R0345,2026-07-17,U.E. Los Ceibos,Guayaquil,10mo,Orgánico,9.0,21,Sí
+R0434,2026-08-07,U.E. Los Ceibos,Guayaquil,10mo,Plástico,4.5,22,Sí
+R0625,2026-09-18,Colegio Brisas del Mar,Portoviejo,8vo,Orgánico,11.9,26,No
+R0587,2026-09-11,Colegio Brisas del Mar,Portoviejo,9no,Plástico,4.3,11,Sí
+R0247,2026-06-19,Colegio Brisas del Mar,Portoviejo,10mo,Latas,1.1,23,Sí
+R0574,2026-09-11,U.E. Los Ceibos,Guayaquil,8vo,Latas,0.1,5,Sí
+R0284,2026-06-26,Colegio Brisas del Mar,Portoviejo,1ro BGU,Orgánico,10.0,5,Sí
+R0451,2026-08-07,Colegio Brisas del Mar,Portoviejo,3ro BGU,Orgánico,7.7,36,No
+R0093,2026-05-22,U.E. Los Ceibos,Guayaquil,8vo,Orgánico,7.0,10,No
+R0163,2026-06-05,U.E. Los Ceibos,Guayaquil,3ro BGU,Vidrio,4.0,21,No
+R0504,2026-08-21,U.E. Valle Sur,Loja,2do BGU,Latas,1.4,15,Sí
+R0046,2026-05-15,Colegio Monte Verde,Quito,1ro BGU,Papel y cartón,3.0,10,Sí
+R0174,2026-06-05,U.E. Río Tomebamba,Cuenca,8vo,Latas,2.8,6,Sí
+R0585,2026-09-11,U.E. Río Tomebamba,Cuenca,10mo,Latas,0.1,31,No
+R0011,2026-05-08,Colegio Monte Verde,Quito,9no,Papel y cartón,3.8,18,Sí
+R0090,2026-05-22, U.E. Los Ceibos,Guayaquil,8vo,Vidrio,1.5,25,Sí
+R0036,2026-05-15,U.E. Los Ceibos,Guayaquil,3ro BGU,Plástico,3.7,39,No
+R0135,2026-05-29,U.E. Río Tomebamba,Cuenca,9no,Orgánico,8.0,32,No
+R0527,2026-08-28,U.E. Río Tomebamba,Cuenca,2do BGU,Orgánico,12.3,12,Sí
+R0272,2026-06-26,Colegio Monte Verde,Quito,9no,Latas,2.4,32,Sí
+R0420,2026-07-31,U.E. Río Tomebamba,Cuenca,8vo,Orgánico,13.3,14,Sí
+R0085,2026-05-15,Colegio Puerto Bonito,Machala,9no,Vidrio,0.1,17,Sí
+R0380,2026-07-24,Colegio Monte Verde,Quito,8vo,Vidrio,2.5,10,Sí
+R0096,2026-05-22,Colegio Monte Verde,Quito,2do BGU,Papel y cartón,3.7,36,Sí
+R0332,2026-07-10,U.E. Valle Sur,Loja,10mo,Plástico,3.4,36,Sí
+R0494,2026-08-21,U.E. Río Tomebamba,Cuenca,10mo,Vidrio,3.0,22,Sí
+R0008,2026-05-08,U.E. Los Ceibos,Guayaquil,10mo,Orgánico,7.2,39,Sí
+R0156,2026-05-29,Colegio Puerto Bonito,Machala,3ro BGU,Vidrio,2.0,33,Sí
+R0474,2026-08-14,Colegio Brisas del Mar,Portoviejo,9no,Plástico,7.6,13,No
+R0563,2026-09-04,U.E. Valle Sur,Loja,8vo,Papel y cartón,5.3,17,No
+R0084,2026-05-15,Colegio Puerto Bonito,Machala,2do BGU,Papel y cartón,5.6,18,Sí
+R0003,2026-05-08,U.E. Los Ceibos,Guayaquil,3ro BGU,papel y cartón,4.3,9,No
+R0392,2026-07-24,Colegio Brisas del Mar,Portoviejo,10mo,Vidrio,3.4,34,No
+R0352,2026-07-17,U.E. Río Tomebamba,Cuenca,8vo,Papel y cartón,6.4,23,No
+R0028,2026-05-08,U.E. Valle Sur,Loja,2do BGU,Papel y cartón,4.1,8,No
+R0339,2026-07-17,U.E. Los Ceibos,Guayaquil,8vo,Plástico,5.3,28,Sí
+R0621,2026-09-18,Colegio Brisas del Mar,Portoviejo,9no,Plástico,4.8,12,No
+R0488,2026-08-21,U.E. Los Ceibos,Guayaquil,1ro BGU,Vidrio,2.3,8,Sí
+R0310,2026-07-03,U.E. Valle Sur,Loja,2do BGU,Orgánico,9.0,35,Sí
+R0552,2026-09-04,U.E. Río Tomebamba,Cuenca,2do BGU,Papel y cartón,5.6,26,No
+R0126,2026-05-22,Colegio Puerto Bonito,Machala,3ro BGU,Orgánico,6.7,33,No
+R0418,2026-07-31,U.E. Río Tomebamba,Cuenca,2do BGU,Latas,0.5,29,No
+R0218,2026-06-12,U.E. Valle Sur,Loja,1ro BGU,,9.1,23,No
+R0021,2026-05-08,Colegio Brisas del Mar,Portoviejo,10mo,Plástico,3.5,25,No
+R0298,2026-07-03,Colegio Monte Verde,Quito,3ro BGU,Orgánico,12.3,40,No
+R0386,2026-07-24,U.E. Río Tomebamba,Cuenca,1ro BGU,Plástico,4.5,9,No
+R0532,2026-08-28,Colegio Brisas del Mar,Portoviejo,1ro BGU,Latas,1.1,,Sí
+R0108,2026-05-22,Colegio Brisas del Mar,Portoviejo,9no,Papel y cartón,5.1,12,Sí
+R0324,2026-07-10,U.E. Río Tomebamba,Cuenca,2do BGU,Vidrio,2.0,39,Sí
+R0591,2026-09-11,Colegio Brisas del Mar,Portoviejo,8vo,Latas,1.9,22,Sí
+R0231,2026-06-19,U.E. Los Ceibos,Guayaquil,8vo,Orgánico,9.0,37,No
+R0080,2026-05-15,U.E. Valle Sur,Loja,3ro BGU,Orgánico,8.5,31,Sí
+R0446,2026-08-07,Colegio Brisas del Mar,Portoviejo,1ro BGU,Plástico,4.5,23,No
+R0155,2026-05-29,Colegio Puerto Bonito,Machala,2do BGU,Vidrio,1.6,33,No
+R0489,2026-08-21,Colegio Monte Verde,Quito,8vo,Latas,2.8,27,Sí
+R0630,2026-09-18,Colegio Puerto Bonito,Machala,9no,Papel y cartón,7.5,30,No
+R0453,2026-08-07,U.E. Valle Sur,Loja,1ro BGU,Papel y cartón,7.2,22,Sí
+R0196,2026-06-12,U.E. Los Ceibos,Guayaquil,1ro BGU,Orgánico,7.7,32,Sí
+R0268,2026-06-26,Colegio Monte Verde,Quito,10mo,Papel y cartón,6.5,40,Sí
+R0331,2026-07-10,U.E. Valle Sur,Loja,8vo,Plástico,3.7,20,Sí
+R0475,2026-08-14,COLEGIO BRISAS DEL MAR,Portoviejo,2do BGU,Papel y cartón,8.3,36,No
+R0285,2026-06-26,U.E. Valle Sur,Loja,3ro BGU,Latas,1.2,27,No
+R0287,2026-06-26,Colegio Puerto Bonito,Machala,1ro BGU,Latas,0.6,27,No
+R0616,2026-09-18,Colegio Monte Verde,Quito,3ro BGU,Latas,2.7,34,Sí
+R0533,2026-08-28,U.E. Valle Sur,Loja,10mo,Plástico,2.5,15,Sí
+R0256,2026-06-19,Colegio Puerto Bonito,Machala,3ro BGU,Plástico,6.1,-5,No
+R0239,2026-06-19,U.E. Río Tomebamba,Cuenca,8vo,Plástico,5.9,37,Sí
+R0019,2026-05-08,U.E. Río Tomebamba,Cuenca,3ro BGU,,0.1,16,Sí
+R0381,2026-07-24,Colegio Monte Verde,Quito,9no,Vidrio,2.4,8,No
+R0534,2026-08-28,U.E. Valle Sur,Loja,8vo,Vidrio,2.9,26,Sí
+R0465,2026-08-14,U.E. Los Ceibos,Guayaquil,1ro BGU,Orgánico,10.0,,No
+R0166,2026-06-05,Colegio Monte Verde,Quito,8vo,Plástico,0.7,12,No
+R0382,2026-07-24,Colegio Monte Verde,Quito,2do BGU,Vidrio,0.1,23,No
+R0492,2026-08-21,U.E. Río Tomebamba,Cuenca,3ro BGU,Papel y cartón,6.8,22,Sí
+R0101,2026-05-22,U.E. Río Tomebamba,Cuenca,8vo,Papel y cartón,4.6,30,Sí
+R0173,2026-06-05,U.E. Río Tomebamba,Cuenca,10mo,Vidrio,2.6,37,No
+R0503,2026-08-21,U.E. Valle Sur,Loja,1ro BGU,Vidrio,3.5,11,Sí
+R0615,2026-09-18,Colegio Monte Verde,Quito,8vo,Latas,0.6,19,Sí
+R0161,2026-06-05,U.E. Los Ceibos,Guayaquil,1ro BGU,Vidrio,4.4,26,No
+R0238,2026-06-19,Colegio Monte Verde,Quito,3ro BGU,Orgánico,7.1,11,Sí
+R0520,2026-08-28,Colegio Monte Verde,Quito,2do BGU,Latas,1.0,10,Sí
+R0317,2026-07-10,Colegio Monte Verde,Quito,2do BGU,Plástico,4.4,13,Sí
+R0179,2026-06-05,Colegio Brisas del Mar,Portoviejo,8vo,papel y cartón,4.8,29,Sí
+R0148,2026-05-29,U.E. Valle Sur,Loja,10mo,Vidrio,0.8,13,Sí
+R0305,2026-07-03,Colegio Brisas del Mar,Portoviejo,9no,Orgánico,10.4,13,Sí
+R0463,2026-08-14,U.E. Los Ceibos,Guayaquil,8vo,Vidrio,1.6,34,Sí
+R0109,2026-05-22,Colegio Brisas del Mar,Portoviejo,1ro BGU,Papel y cartón,4.5,29,No
+R0107,2026-05-22,Colegio Brisas del Mar,Portoviejo,8vo,Plástico,6.1,29,No
+R0232,2026-06-19,Colegio Monte Verde,Quito,8vo,Plástico,,25,Sí
+R0326,2026-07-10,Colegio Brisas del Mar,Portoviejo,3ro BGU,Papel y cartón,7.2,36,No
+R0038,2026-05-15,U.E. Los Ceibos,Guayaquil,3ro BGU,Papel y cartón,2.4,20,Sí
+R0441,2026-08-07,Colegio Monte Verde,Quito,2do BGU,Vidrio,,6,Sí
+R0358,2026-07-17,Colegio Brisas del Mar,Portoviejo,9no,Papel y cartón,6.9,9,No
+R0622,2026-09-18,COLEGIO BRISAS DEL MAR,Portoviejo,3ro BGU,Plástico,3.3,28,No
+R0220,2026-06-12,Colegio Puerto Bonito,Machala,2do BGU,Papel y cartón,6.7,19,Sí
+R0145,2026-05-29,Colegio Brisas del Mar,Portoviejo,10mo,Orgánico,5.8,39,Sí
+R0076,2026-05-15,U.E. Valle Sur,Loja,3ro BGU,Papel y cartón,4.0,29,Sí
+R0267,2026-06-26,Colegio Monte Verde,Quito,8vo,Papel y cartón,4.9,39,Sí
+R0309,2026-07-03,U.E. Valle Sur,Loja,1ro BGU,Latas,2.5,25,No
+R0481,2026-08-14,U.E. Valle Sur,Loja,8vo,Latas,2.0,15,No
+R0443,2026-08-07,U.E. Río Tomebamba,Cuenca,1ro BGU,Latas,0.8,11,Sí
+R0250,2026-06-19,U.E. Valle Sur,Loja,3ro BGU,Papel y cartón,8.9,27,Sí
+R0490,2026-08-21,Colegio Monte Verde,Quito,2do BGU,Orgánico,11.2,36,Sí
+R0024,2026-05-08,Colegio Brisas del Mar,Portoviejo,2do BGU,Vidrio,0.1,24,Sí
+R0462,2026-08-14,U.E. Los Ceibos,Guayaquil,3ro BGU,Plástico,4.9,33,No
+R0430,2026-07-31,Colegio Puerto Bonito,Machala,8vo,Plástico,6.9,29,Sí
+R0078,2026-05-15,U.E. Valle Sur,Loja,10mo,Vidrio,1.1,37,Sí
+R0341,2026-07-17,U.E. Los Ceibos,Guayaquil,3ro BGU,Plástico,7.6,26,Sí
+R0404,2026-07-24,Colegio Puerto Bonito,Machala,10mo,Latas,0.1,8,Sí
+R0133,2026-05-29,U.E. Río Tomebamba,Cuenca,2do BGU,Papel y cartón,6.3,20,No
+R0408,2026-07-31,U.E. Los Ceibos,Guayaquil,1ro BGU,Latas,0.1,9,Sí
+R0243,2026-06-19,U.E. Río Tomebamba,Cuenca,9no,Latas,3.2,13,No
+R0270,2026-06-26,Colegio Monte Verde,Quito,8vo,Vidrio,0.1,,No
+R0063,2026-05-15,Colegio Brisas del Mar,Portoviejo,9no,Plástico,4.7,30,No
+R0252,2026-06-19,U.E. Valle Sur,Loja,8vo,Latas,2.1,35,Sí
+R0610,2026-09-18,U.E. Los Ceibos,Guayaquil,9no,Plástico,6.7,13,Sí
+R0588,2026-09-11,Colegio Brisas del Mar,Portoviejo,9no,Papel y cartón,8.1,17,Sí
+R0245,2026-06-19,Colegio Brisas del Mar,Portoviejo,9no,Papel y cartón,6.7,38,No
+R0604,2026-09-11,Colegio Puerto Bonito,Machala,2do BGU,Plástico,5.2,17,No
+R0580,2026-09-11,Colegio Monte Verde,Quito,1ro BGU,LATAS,2.0,35,Sí
+R0611,2026-09-18,U.E. Los Ceibos,Guayaquil,10mo,Plástico,6.4,37,Sí
+R0623,2026-09-18,Colegio Brisas del Mar,Portoviejo,9no,Papel y cartón,7.8,23,Sí
+R0086,2026-05-15,Colegio Puerto Bonito,Machala,10mo,Vidrio,3.2,35,Sí
+R0073,2026-05-15,U.E. Valle Sur,Loja,9no,Papel y cartón,4.3,19,No
+R0151,2026-05-29,U.E. Valle Sur,Loja,10mo,Latas,1.5,10,Sí
+R0138,2026-05-29,Colegio Brisas del Mar,Portoviejo,2do BGU,Plástico,5.3,17,No
+R0122,2026-05-22,U.E. Valle Sur,Loja,9no,Orgánico,7.5,5,Sí
+R0301,2026-07-03,U.E. Río Tomebamba,Cuenca,1ro BGU,Latas,,10,No
+R0629,2026-09-18,U.E. Valle Sur,Loja,2do BGU,Orgánico,8.9,23,No
+R0575,2026-09-11,U.E. Los Ceibos,Guayaquil,1ro BGU,Latas,2.5,18,Sí
+R0235,2026-06-19,Colegio Monte Verde,Quito,9no,Latas,1.6,13,No
+R0385,2026-07-24,U.E. Río Tomebamba,Cuenca,10mo,Plástico,4.3,32,No
+R0058,2026-05-15,U.E. Río Tomebamba,Cuenca,10mo,Latas,1.4,19,Sí
+R0514,28/08/2026,U.E. Los Ceibos,Guayaquil,3ro BGU,Plástico,3.6,16,Sí
+R0315,2026-07-10,U.E. Los Ceibos,Guayaquil,10mo,Papel y cartón,5.2,38,No
+R0370,2026-07-17,Colegio Puerto Bonito,Machala,10mo,Vidrio,4.1,20,No
+R0516,2026-08-28,U.E. Los Ceibos,Guayaquil,3ro BGU,Papel y cartón,8.7,,No
+R0397,2026-07-24,U.E. Valle Sur,Loja,8vo,Papel y cartón,7.4,19,No
+R0599,2026-09-11,U.E. Valle Sur,Loja,10mo,,2.2,6,No
+R0334,2026-07-10,U.E. Valle Sur,Loja,8vo,Vidrio,0.7,20,No
+R0379,2026-07-24,Colegio Monte Verde,Quito,2do BGU,Papel y cartón,5.7,35,Sí
+R0226,2026-06-19,U.E. Los Ceibos,Guayaquil,10mo,Plástico,3.7,19,No
+R0204,2026-06-12,U.E. Río Tomebamba,Cuenca,2do BGU,Latas,0.1,38,Sí
+R0456,2026-08-07,Colegio Puerto Bonito,Machala,8vo,Plástico,3.8,21,No
+R0012,2026-05-08,Colegio Monte Verde,Quito,1ro BGU,Papel y cartón,6.1,11,Sí
+R0214,2026-06-12,U.E. Valle Sur,Loja,10mo,Plástico,2.5,13,Sí
+R0260,2026-06-26,U.E. Los Ceibos,Guayaquil,1ro BGU,Papel y cartón,6.3,12,No
+R0040,2026-05-15,U.E. Los Ceibos,Guayaquil,8vo,Latas,0.5,36,Sí
+R0169,2026-06-05,Colegio Monte Verde,Quito,3ro BGU,Latas,2.4,14,Sí
+R0195,2026-06-12,U.E. Los Ceibos,Guayaquil,2do BGU,Vidrio,2.5,20,No
+R0471,2026-08-14,U.E. Río Tomebamba,Cuenca,1ro BGU,Vidrio,0.9,34,No
+R0074,2026-05-15,U.E. Valle Sur,Loja,10mo,Papel y cartón,9.0,35,Sí
+R0460,2026-08-07,Colegio Puerto Bonito,Machala,9no,Latas,2.6,35,Sí
+R0586,2026-09-11,U.E. Río Tomebamba,Cuenca,1ro BGU,Latas,2.3,36,Sí
+R0554,2026-09-04,U.E. Río Tomebamba,Cuenca,1ro BGU,Orgánico,12.9,10,Sí
+R0178,2026-06-05,Colegio Brisas del Mar,Portoviejo,3ro BGU,Plástico,5.1,12,Sí
+R0177,2026-06-05,Colegio Brisas del Mar,Portoviejo,2do BGU,Plástico,2.9,26,No
+R0417,2026-07-31,U.E. Río Tomebamba,Cuenca,2do BGU,Papel y cartón,7.1,24,No
+R0491,2026-08-21,U.E. Río Tomebamba,Cuenca,3ro BGU,Plástico,4.1,7,Sí
+R0476,2026-08-14,Colegio Brisas del Mar,Portoviejo,2do BGU,Vidrio,2.4,20,Sí
+R0608,2026-09-11,Colegio Puerto Bonito,Machala,2do BGU,Latas,1.9,40,Sí
+R0425,2026-07-31,U.E. Valle Sur,Loja,2do BGU,Plástico,4.4,11,Sí
+R0111,2026-05-22,Colegio Brisas del Mar,Portoviejo,1ro BGU,Latas,0.4,17,Sí
+R0307,2026-07-03,U.E. Valle Sur,Loja,9no,Vidrio,1.2,21,Sí
+R0286,2026-06-26,U.E. Valle Sur,Loja,2do BGU,Orgánico,9.4,33,No
+R0236,2026-06-19,Colegio Monte Verde,Quito,10mo,Latas,0.5,28,No
+R0191,2026-06-05,Colegio Puerto Bonito,Machala,10mo,Latas,0.1,35,No
+R0258,2026-06-19,Colegio Puerto Bonito,Machala,10mo,Orgánico,10.1,7,Sí
+R0365,2026-07-17,U.E. Valle Sur,Loja,8vo,Vidrio,3.6,18,Sí
+R0511,2026-08-21,Colegio Puerto Bonito,Machala,8vo, Orgánico,,19,Sí
+R0282,2026-06-26,Colegio Brisas del Mar,Portoviejo,9no,Vidrio,2.6,23,Sí
+R0082,2026-05-15,Colegio Puerto Bonito,Machala,9no,Papel y cartón,5.6,30,No
+R0512,2026-08-28,U.E. Los Ceibos,Guayaquil,8vo,,5.4,10,No
+R0437,2026-08-07,U.E. Los Ceibos,Guayaquil,2do BGU,Vidrio,4.2,,No
+R0211,2026-06-12,Colegio Brisas del Mar,Portoviejo,3ro BGU,Vidrio,0.1,33,No
+R0329,2026-07-10,Colegio Brisas del Mar,Portoviejo,10mo,Latas,0.7,7,Sí
+R0528,2026-08-28,Colegio Brisas del Mar,Portoviejo,2do BGU,Plástico,2.8,20,Sí
+R0407,2026-07-31,U.E. Los Ceibos,Guayaquil,1ro BGU,Papel y cartón,8.0,14,Sí
+R0259,2026-06-26,U.E. Los Ceibos,Guayaquil,10mo,Plástico,5.4,23,Sí
+R0373,2026-07-24,U.E. Los Ceibos,Guayaquil,2do BGU,,5.4,19,No
+R0071,2026-05-15,U.E. Valle Sur,Loja,3ro BGU,Plástico,3.8,18,Sí
+R0422,2026-07-31,Colegio Brisas del Mar,Portoviejo,1ro BGU,Vidrio,1.1,14,No
+R0254,2026-06-19,U.E. Valle Sur,Loja,1ro BGU,Orgánico,7.5,24,No
+R0056,2026-05-15,U.E. Río Tomebamba,Cuenca,10mo,Vidrio,1.4,19,No
+R0549,2026-09-04,Colegio Monte Verde,Quito,9no,Latas,0.1,18,No
+R0222,2026-06-12,Colegio Puerto Bonito,Machala,9no,Vidrio,1.4,40,Sí
+R0303,2026-07-03,Colegio Brisas del Mar,Portoviejo,8vo,Latas,0.1,19,Sí
+R0387,2026-07-24,U.E. Río Tomebamba,Cuenca,9no,Papel y cartón,7.7,19,Sí
+R0555,2026-09-04,U.E. Río Tomebamba,Cuenca,3ro BGU,Orgánico,12.8,9,Sí
+R0007,2026-05-08,U.E. Los Ceibos,Guayaquil,9no,orgánico,6.3,7,No
+R0452,2026-08-07,U.E. Valle Sur,Loja,2do BGU,Plástico,2.7,38,No
+R0389,2026-07-24,U.E. Río Tomebamba,Cuenca,9no,Vidrio,1.7,9,Sí
+R0473,2026-08-14,U.E. Río Tomebamba,Cuenca,2do BGU,Orgánico,8.4,29,Sí
+R0498,2026-08-21,Colegio Brisas del Mar,Portoviejo,2do BGU,Plástico,5.3,29,Sí
+R0137,2026-05-29,U.E. Río Tomebamba,Cuenca,3ro BGU,Orgánico,6.5,24,Sí
+R0613,2026-09-18,U.E. Los Ceibos,Guayaquil,9no,Vidrio,0.1,26,No
+R0144,2026-05-29,Colegio Brisas del Mar,Portoviejo,9no,Orgánico,8.3,13,No
+R0164,2026-06-05,U.E. Los Ceibos,Guayaquil,2do BGU,Latas,0.1,31,Sí
+R0127,2026-05-29,U.E. Los Ceibos,Guayaquil,9no,Latas,2.6,11,No
+R0132,2026-05-29,Colegio Monte Verde,Quito,2do BGU,Orgánico,7.8,38,Sí
+R0376,2026-07-24,U.E. Los Ceibos,Guayaquil,3ro BGU,Vidrio,0.6,20,No
+R0322,2026-07-10,U.E. Río Tomebamba,Cuenca,2do BGU,Plástico,4.8,11,Sí
+R0579,2026-09-11,Colegio Monte Verde,Quito,8vo,Latas,1.3,26,Sí
+R0410,2026-07-31,Colegio Monte Verde,Quito,3ro BGU,Papel y cartón,9.6,29,No
+R0140,2026-05-29,Colegio Brisas del Mar,Portoviejo,10mo,Papel y cartón,6.9,18,No
+R0098,2026-05-22,U.E. Río Tomebamba,Cuenca,9no,Plástico,2.0,29,No
+R0123,2026-05-22,Colegio Puerto Bonito,Machala,10mo,Plástico,2.2,30,No
+R0342,2026-07-17,U.E. Los Ceibos,Guayaquil,9no,Papel y cartón,7.4,32,No
+R0213,2026-06-12,Colegio Brisas del Mar,Portoviejo,9no,Orgánico,6.2,,Sí
+R0578,2026-09-11,Colegio Monte Verde,Quito,10mo,Vidrio,1.5,39,No
+R0518,2026-08-28,U.E. Los Ceibos,Guayaquil,1ro BGU,Latas,0.9,34,Sí
+R0077,2026-05-15,U.E. Valle Sur,Loja,9no,Vidrio,1.8,8,Sí
+R0541,2026-08-28,Colegio Puerto Bonito,Machala,8vo,Orgánico,11.5,8,No
+R0190,2026-06-05,Colegio Puerto Bonito,Machala,2do BGU,Vidrio,0.1,11,No
+R0390,2026-07-24,U.E. Río Tomebamba,Cuenca,3ro BGU,Orgánico,10.4,26,No
+R0032,2026-05-08,Colegio Puerto Bonito,Machala,3ro BGU,Plástico,3.0,29,Sí
+R0249,2026-06-19,U.E. Valle Sur,Loja,9no,Papel y cartón,5.2,22,No
+R0582,2026-09-11,Colegio Monte Verde,Quito,9no,Orgánico,9.9,16,No
+R0626,2026-09-18,U.E. Valle Sur,Loja,9no,Latas,1.3,6,Sí
+R0157,2026-05-29,Colegio Puerto Bonito,Machala,9no,Latas,1.2,14,No
+R0092,2026-05-22,U.E. Los Ceibos,Guayaquil,3ro BGU,Latas,2.4,10,No
+R0542,2026-09-04,U.E. Los Ceibos,Guayaquil,3ro BGU,Plástico,8.1,38,Sí
+R0398,2026-07-24,U.E. Valle Sur,Loja,9no,Papel y cartón,7.5,13,No
+R0051,2026-05-15,U.E. Río Tomebamba,Cuenca,10mo,Plástico,3.7,20,No
+R0087,2026-05-15,Colegio Puerto Bonito,Machala,2do BGU, Vidrio,2.4,31,Sí
+R0600,2026-09-11,U.E. Valle Sur,Loja,2do BGU,Vidrio,"4,2",5,Sí
+R0402,2026-07-24,Colegio Puerto Bonito,Machala,10mo,Papel y cartón,4.8,6,Sí
+R0264,2026-06-26,U.E. Los Ceibos,Guayaquil,9no,Latas,1.1,21,No
+R0005,2026-05-08,U.E. Los Ceibos,Guayaquil,8vo,Latas,5.1,33,No
+R0064,2026-05-15,Colegio Brisas del Mar,Portoviejo,8vo,Vidrio,1.4,13,Sí
+R0068,2026-05-15,Colegio Brisas del Mar,Portoviejo,8vo,Orgánico,5.3,11,No
+R0399,2026-07-24,U.E. Valle Sur,Loja,2do BGU,Vidrio,2.4,6,Sí
+R0170,2026-06-05,U.E. Río Tomebamba,Cuenca,9no,Plástico,3.8,17,No
+R0506,2026-08-21,U.E. Valle Sur,Loja,2do BGU,Orgánico,7.9,5,No
+R0429,2026-07-31,u.e. valle sur,Loja,1ro BGU,Orgánico,9.5,21,Sí
+R0335,2026-07-10,Colegio Puerto Bonito,Machala,10mo,Plástico,6.2,38,Sí
+R0102,2026-05-22,U.E. Río Tomebamba,Cuenca,9no,Papel y cartón,5.7,7,No
+R0411,2026-07-31,Colegio Monte Verde,Quito,10mo,,2.2,18,Sí
+R0517,2026-08-28,U.E. Los Ceibos,Guayaquil,9no,Vidrio,3.0,8,No
+R0509,2026-08-21,Colegio Puerto Bonito,Machala,10mo,Papel y cartón,7.8,33,No
+R0396,2026-07-24,U.E. Valle Sur,Loja,10mo,Plástico,4.3,32,Sí
+R0079,2026-05-15,U.E. Valle Sur,Loja,10mo,Orgánico,7.7,24,No
+R0573,2026-09-11,U.E. Los Ceibos,Guayaquil,3ro BGU,Vidrio,2.8,35,No
+R0017,2026-05-08,U.E. Río Tomebamba,Cuenca,10mo,Plástico,1.0,40,No
+R0006,2026-05-08,U.E. Los Ceibos,Guayaquil,9no,Latas,0.9,14,Sí
+R0023,2026-05-08,Colegio Brisas del Mar,Portoviejo,8vo,Vidrio,2.8,17,No
+R0581,2026-09-11,Colegio Monte Verde,Quito,2do BGU,Latas,2.4,12,Sí
+R0505,2026-08-21,U.E. Valle Sur,Loja,10mo,Orgánico,12.6,29,Sí
+R0234,2026-06-19, Colegio Monte Verde,Quito,8vo,Vidrio,2.6,10,No
+R0274,2026-06-26,Colegio Monte Verde,Quito,1ro BGU,Orgánico,10.2,21,Sí
+R0168,2026-06-05,Colegio Monte Verde,Quito,2do BGU,Vidrio,1.7,24,No
+R0530,2026-08-28,Colegio Brisas del Mar,Portoviejo,1ro BGU,Papel y cartón,8.7,39,No
+R0010,2026-05-08,Colegio Monte Verde,Quito,1ro BGU,Plástico,4.6,,No
+R0356,2026-07-17,Colegio Brisas del Mar,Portoviejo,2do BGU,Plástico,4.5,18,No
+R0360,2026-07-17,Colegio Brisas del Mar,Portoviejo,2do BGU,Vidrio,1.3,31,Sí
+R0187,2026-06-05,U.E. Valle Sur,Loja,9no,Vidrio,2.7,6,No
+R0344,2026-07-17,U.E. Los Ceibos,Guayaquil,8vo,Latas,1.5,17,No
+R0435,2026-08-07,U.E. Los Ceibos,Guayaquil,10mo,Papel y cartón,4.8,34,No
+R0618,2026-09-18,U.E. Río Tomebamba,Cuenca,2do BGU,Plástico,7.0,28,No
+R0448,2026-08-07,Colegio Brisas del Mar,Portoviejo,2do BGU,Papel y cartón,5.9,34,No
+R0171,2026-06-05,U.E. Río Tomebamba,Cuenca,10mo,Plástico,4.8,23,Sí
+R0477,2026-08-14,Colegio Brisas del Mar,Portoviejo,3ro BGU,Orgánico,11.2,40,No
+R0276,2026-06-26,U.E. Río Tomebamba,Cuenca,3ro BGU,Plástico,6.2,17,No
+R0353,2026-07-17,U.E. Río Tomebamba,Cuenca,2do BGU,Papel y cartón,8.6,17,No
+R0559,2026-09-04,Colegio Brisas del Mar,Portoviejo,3ro BGU,Papel y cartón,9.0,27,Sí
+R0294,2026-07-03,Colegio Monte Verde,Quito,3ro BGU,Papel y cartón,7.9,6,No
+R0261,2026-06-26,U.E. Los Ceibos,Guayaquil,2do BGU,Papel y cartón,4.9,28,Sí
+R0224,2026-06-12,Colegio Puerto Bonito,Machala,3ro BGU,Vidrio,1.8,22,No
+R0230,2026-06-19,U.E. Los Ceibos,Guayaquil,8vo,Latas,0.1,20,Sí
+R0378,2026-07-24,Colegio Monte Verde,Quito,9no,Plástico,3.4,14,Sí
+R0485,2026-08-21,U.E. Los Ceibos,Guayaquil,8vo,Papel y cartón,7.5,37,No
+R0632,2026-09-18,Colegio Puerto Bonito,Machala,8vo,Vidrio,2.3,10,Sí
+R0203,2026-06-12,U.E. Río Tomebamba,Cuenca,3ro BGU,Vidrio,2.0,22,No
+R0217,2026-06-12,U.E. Valle Sur,Loja,2do BGU,Latas,0.2,11,No
+R0436,2026-08-07,U.E. Los Ceibos,Guayaquil,10mo,Vidrio,3.6,19,Sí
+R0499,2026-08-21,Colegio Brisas del Mar,Portoviejo,8vo,Papel y cartón,8.2,16,No
+R0072,2026-05-15,U.E. Valle Sur,Loja,8vo,Papel y cartón,5.7,5,No
+R0519,2026-08-28,U.E. Los Ceibos,Guayaquil,3ro BGU,Orgánico,10.4,25,No
+R0225,2026-06-12,Colegio Puerto Bonito,Machala,10mo,Orgánico,5.6,40,Sí
+R0634,2026-09-18,Colegio Puerto Bonito,Machala,1ro BGU,Latas,0.1,39,Sí
+R0030,2026-05-08,U.E. Valle Sur,Loja,9no,Orgánico,7.4,30,Sí
+R0467,2026-08-14,Colegio Monte Verde,Quito,2do BGU,Vidrio,1.4,5,No
+R0553,2026-09-04,U.E. Río Tomebamba,Cuenca,1ro BGU,Vidrio,3.4,11,Sí
+R0413,2026-07-31,Colegio Monte Verde,Quito,3ro BGU,latas,0.1,20,No
+R0364,2026-07-17,U.E. Valle Sur,Loja,1ro BGU,Plástico,3.7,30,Sí
+R0025,2026-05-08,Colegio Brisas del Mar,Portoviejo,3ro BGU,Orgánico,7.6,39,Sí
+R0406,2026-07-31,U.E. Los Ceibos,Guayaquil,10mo,Plástico,6.2,8,Sí
+R0583,2026-09-11,Colegio Monte Verde,Quito,3ro BGU,Orgánico,13.1,40,No
+R0299,2026-07-03,U.E. Río Tomebamba,Cuenca,8vo,Plástico,3.6,37,Sí
+R0328,2026-07-10,Colegio Brisas del Mar,Portoviejo,8vo,Latas,1.7,39,No
+R0395,2026-07-24,U.E. Valle Sur,Loja,9no,Plástico,9.0,14,No
+R0571,2026-09-04,Colegio Puerto Bonito,Machala,9no,Plástico,7.1,17,No
+R0182,2026-06-05,Colegio Brisas del Mar,Portoviejo,10mo,,2.6,31,No
+R0369,2026-07-17,Colegio Puerto Bonito,Machala,9no,Papel y cartón,6.8,26,No
+R0607,2026-09-11,Colegio Puerto Bonito,Machala,1ro BGU,Vidrio,3.5,29,No
+R0306,2026-07-03,U.E. Valle Sur,Loja,10mo,Papel y cartón,8.3,21,No
+R0318,2026-07-10,Colegio Monte Verde,Quito,1ro BGU,Vidrio,0.9,,No
+R0094,2026-05-22,Colegio Monte Verde,Quito,2do BGU,Plástico,2.0,24,Sí
+R0502,2026-08-21,Colegio Brisas del Mar,Portoviejo,3ro BGU,Orgánico,11.4,27,Sí
+R0160,2026-06-05,U.E. Los Ceibos,Guayaquil,8vo,Papel y cartón,5.4,21,No
+R0045,2026-05-15,U.E. Los Ceibos,Guayaquil,1ro BGU,Orgánico,9.0,23,No
+R0293,2026-07-03,U.E. Los Ceibos,Guayaquil,1ro BGU,Vidrio,0.4,32,No
+R0100,2026-05-22,U.E. Río Tomebamba,Cuenca,3ro BGU,Plástico,3.1,25,No
+R0067,2026-05-15,Colegio Brisas del Mar,Portoviejo,3ro BGU,Latas,0.1,33,Sí
+R0594,2026-09-11,Colegio Brisas del Mar,Portoviejo,2do BGU,Orgánico,12.1,11,No
+R0487,2026-08-21,U.E. Los Ceibos,Guayaquil,9no,Vidrio,1.9,38,Sí
+R0447,2026-08-07,Colegio Brisas del Mar,Portoviejo,9no,,7.8,38,No
+R0570,2026-09-04,Colegio Puerto Bonito,Machala,8vo,Plástico,5.9,28,No
+R0562,2026-09-04,U.E. Valle Sur,Loja,8vo,Plástico,4.8,12,No
+R0060,2026-05-15,U.E. Río Tomebamba,Cuenca,3ro BGU,Latas,,32,Sí
+R0426,2026-07-31,U.E. Valle Sur,Loja,3ro BGU,Plástico,6.1,26,No
+R0283,2026-06-26,Colegio Brisas del Mar,Portoviejo,1ro BGU,Latas,1.5,16,No
+R0242,2026-06-19,U.E. Río Tomebamba,Cuenca,8vo,Vidrio,1.6,40,No
+R0478,2026-08-14,U.E. Valle Sur,Loja,3ro BGU,Plástico,5.5,21,Sí
+R0027,2026-05-08,U.E. Valle Sur,Loja,9no,Papel y cartón,3.0,11,Sí
+R0298,2026-07-03,Colegio Monte Verde,Quito,3ro BGU,Orgánico,12.3,40,No
+R0567,2026-09-04,U.E. Valle Sur,Loja,1ro BGU,Latas,0.7,5,Sí
+R0529,2026-08-28,Colegio Brisas del Mar,Portoviejo,9no,Papel y cartón,7.2,11,Sí
+R0540,2026-08-28,Colegio Puerto Bonito,Machala,8vo,Latas,1.1,11,No
+R0439,2026-08-07,Colegio Monte Verde,Quito,8vo,Plástico,5.2,17,Sí
+R0141,2026-05-29,Colegio Brisas del Mar,Portoviejo,1ro BGU,Papel y cartón,8.6,15,Sí
+R0047,2026-05-15,Colegio Monte Verde,Quito,9no,Vidrio,1.6,24,Sí
+R0311,2026-07-03,Colegio Puerto Bonito,Machala,1ro BGU,Vidrio,0.1,39,No
+R0057,2026-05-15,U.E. Río Tomebamba,Cuenca,1ro BGU,Vidrio,1.8,29,Sí
+R0297,2026-07-03,Colegio Monte Verde,Quito,1ro BGU,Orgánico,6.1,30,No
+R0568,2026-09-04,U.E. Valle Sur,Loja,1ro BGU,Orgánico,10.4,39,No
+R0423,2026-07-31,Colegio Brisas del Mar,Portoviejo,10mo, Latas,0.1,32,Sí
+R0499,2026-08-21,Colegio Brisas del Mar,Portoviejo,8vo,Papel y cartón,8.2,16,No
+R0466,2026-08-14,Colegio Monte Verde,Quito,1ro BGU,Papel y cartón,"7,5",35,No
+R0121,2026-05-22,U.E. Valle Sur,Loja,10mo,Latas,0.1,33,No
+R0241,2026-06-19,U.E. Río Tomebamba,Cuenca,9no,Papel y cartón,8.6,28,No
+R0620,2026-09-18,U.E. Río Tomebamba,Cuenca,8vo,Orgánico,11.4,8,No
+R0290,2026-07-03,U.E. Los Ceibos,Guayaquil,1ro BGU,Plástico,3.9,27,Sí
+R0207,2026-06-12,Colegio Brisas del Mar,Portoviejo,8vo,Plástico,5.4,27,No
+R0034,2026-05-08,Colegio Puerto Bonito,Machala,2do BGU,Papel y cartón,5.7,34,No
+R0223,2026-06-12,Colegio Puerto Bonito,Machala,1ro BGU,Vidrio,0.1,27,Sí
+R0605,2026-09-11,Colegio Puerto Bonito,Machala,3ro BGU,Plástico,8.3,9,No
+R0091,2026-05-22,U.E. Los Ceibos,Guayaquil,10mo,Latas,2.3,32,Sí
+R0458,2026-08-07,Colegio Puerto Bonito,Machala,1ro BGU,Plástico,5.1,23,No
+R0589,2026-09-11,Colegio Brisas del Mar,Portoviejo,3ro BGU,Papel y cartón,8.1,37,No
+R0375,2026-07-24,U.E. Los Ceibos,Guayaquil,2do BGU,Vidrio,0.6,39,Sí
+R0244,2026-06-19,Colegio Brisas del Mar,Portoviejo,8vo,Plástico,3.9,9,No
+R0354,2026-07-17,U.E. Río Tomebamba,Cuenca,3ro BGU,Orgánico,8.8,11,No
+R0313,2026-07-10,U.E. Los Ceibos,Guayaquil,8vo,Plástico,2.8,13,No
+R0153,2026-05-29,Colegio Puerto Bonito,Machala,10mo,Plástico,4.5,18,Sí
+R0500,2026-08-21,Colegio Brisas del Mar,Portoviejo,9no,Latas,1.0,25,Sí
+R0347,2026-07-17,Colegio Monte Verde,Quito,8vo,Vidrio,0.3,12,No
+R0271,2026-06-26,Colegio Monte Verde,Quito,10mo,Vidrio,1.0,31,No
+R0069,2026-05-15,Colegio Brisas del Mar,Portoviejo,1ro BGU,Orgánico,8.6,24,No
+R0510,2026-08-21,Colegio Puerto Bonito,Machala,10mo,Vidrio,2.1,33,No
+R0536,2026-08-28,U.E. Valle Sur,Loja,3ro BGU,Latas,1.8,23,No
+R0197,2026-06-12,Colegio Monte Verde,Quito,8vo,Plástico,5.7,20,No
+R0002,2026-05-08,U.E. Los Ceibos,Guayaquil,8vo,Papel y cartón,5.0,9,No
+R0198,2026-06-12,Colegio Monte Verde,Quito,9no,Papel y cartón,4.2,16,No
+R0070,2026-05-15,U.E. Valle Sur,Loja,10mo,Plástico,3.9,12,No
+R0623,2026-09-18,Colegio Brisas del Mar,Portoviejo,9no,Papel y cartón,7.8,23,Sí
+R0367,2026-07-17,U.E. Valle Sur,Loja,1ro BGU,Vidrio,1.0,,No
+R0384,2026-07-24,U.E. Río Tomebamba,Cuenca,8vo,Plástico,4.8,9,No
+R0062,2026-05-15,U.E. Río Tomebamba,Cuenca,3ro BGU,Orgánico,7.6,14,Sí
+R0216,2026-06-12,U.E. Valle Sur,Loja,1ro BGU,Latas,0.1,38,No
+R0450,2026-08-07,Colegio Brisas del Mar,Portoviejo,8vo,Latas,0.3,16,Sí
+R0493,2026-08-21,U.E. Río Tomebamba,Cuenca,8vo,Vidrio,0.1,9,No
+R0327,2026-07-10,Colegio Brisas del Mar,Portoviejo,3ro BGU,Vidrio,0.1,16,Sí
+R0240,2026-06-19,U.E. Río Tomebamba,Cuenca,3ro BGU,Plástico,5.6,30,No
+R0336,2026-07-10,Colegio Puerto Bonito,Machala,9no,Vidrio,0.8,24,No
+R0539,2026-08-28,Colegio Puerto Bonito,Machala,2do BGU,Papel y cartón,6.0,13,No
+R0200,2026-06-12,Colegio Monte Verde,Quito,8vo,Orgánico,900.0,17,No
+R0614,2026-09-18,Colegio Monte Verde,Quito,9no,Papel y cartón,7.5,13,Sí
+R0550,2026-09-04,Colegio Monte Verde,Quito,2do BGU,Latas,0.9,10,No
+R0393,2026-07-24,Colegio Brisas del Mar,Portoviejo,2do BGU,Vidrio,0.1,23,No
+R0564,2026-09-04, U.E. Valle Sur,Loja,9no,Papel y cartón,10.2,34,Sí
+R0181,2026-06-05,Colegio Brisas del Mar,Portoviejo,8vo,Vidrio,1.8,23,Sí
+R0433,2026-07-31,Colegio Puerto Bonito,Machala,10mo,Orgánico,8.0,23,No
+R0545,2026-09-04,U.E. Los Ceibos,Guayaquil,2do BGU,Vidrio,3.5,23,No
+R0355,2026-07-17,Colegio Brisas del Mar,Portoviejo,10mo,Plástico,5.7,9,No
+R0401,2026-07-24,U.E. Valle Sur,Loja,3ro BGU,Orgánico,8.8,32,Sí
+R0248,2026-06-19,U.E. Valle Sur,Loja,8vo,Plástico,5.0,12,Sí
+R0468,2026-08-14,Colegio Monte Verde,Quito,3ro BGU,Vidrio,1.9,14,No
+R0628,2026-09-18,U.E. Valle Sur,Loja,1ro BGU,Orgánico,13.1,18,Sí
+R0280,2026-06-26,Colegio Brisas del Mar,Portoviejo,3ro BGU,Plástico,4.2,31,No
+R0059,2026-05-15,U.E. Río Tomebamba,Cuenca,1ro BGU,Latas,0.9,14,Sí
+R0255,2026-06-19,U.E. Valle Sur,Loja,2do BGU,Orgánico,9.4,20,Sí
+R0083,2026-05-15,COLEGIO PUERTO BONITO,Machala,10mo,Papel y cartón,5.6,8,No
+R0291,2026-07-03,U.E. Los Ceibos,Guayaquil,10mo,Papel y cartón,5.2,10,Sí
+R0142,2026-05-29,Colegio Brisas del Mar,Portoviejo,1ro BGU,Vidrio,0.1,38,No
+R0026,2026-05-08,U.E. Valle Sur,Loja,9no,Plástico,4.8,8,No
+R0001,2026-05-08,U.E. Los Ceibos,Guayaquil,9no,Plástico,4.4,8,Sí
+R0172,2026-06-05,U.E. Río Tomebamba,Cuenca,3ro BGU,Plástico,2.3,10,No
+R0208,2026-06-12,Colegio Brisas del Mar,Portoviejo,1ro BGU,Plástico,0.8,11,Sí
+R0277,2026-06-26,U.E. Río Tomebamba,Cuenca,8vo,Papel y cartón,6.1,29,Sí
+R0343,2026-07-17,U.E. Los Ceibos,Guayaquil,1ro BGU,Vidrio,0.3,10,No
+R0158,2026-05-29,Colegio Puerto Bonito,Machala,2do BGU,Orgánico,8.3,37,No
+R0351,2026-07-17,U.E. Río Tomebamba,Cuenca,2do BGU,Plástico,2.4,15,No
+R0120,2026-05-22,U.E. Valle Sur,Loja,9no,Latas,3.1,6,No
+R0037,15/05/2026,U.E. Los Ceibos,Guayaquil,10mo,Papel y cartón,3.5,31,Sí
+R0338,2026-07-10,Colegio Puerto Bonito,Machala,1ro BGU,Orgánico,11.7,21,No
+R0165,2026-06-05,U.E. Los Ceibos,Guayaquil,2do BGU,Orgánico,7.7,22,Sí
+R0617,2026-09-18,U.E. Río Tomebamba,Cuenca,8vo,Plástico,8.3,22,Sí
+R0128,2026-05-29,U.E. Los Ceibos,Guayaquil,1ro BGU,Orgánico,9.4,38,No
+R0212,2026-06-12,Colegio Brisas del Mar,Portoviejo,3ro BGU,Latas,0.3,28,No
+R0129,2026-05-29,Colegio Monte Verde,Quito,2do BGU,Plástico,5.9,33,No
+R0419,2026-07-31,U.E. Río Tomebamba,Cuenca,3ro BGU,Latas,1.5,27,Sí
+R0596,2026-09-11,U.E. Valle Sur,Loja,9no,Papel y cartón,4.9,29,No
+R0416,2026-07-31,U.E. Río Tomebamba,Cuenca,1ro BGU,Papel y cartón,7.5,31,Sí
+R0515,2026-08-28,U.E. Los Ceibos,Guayaquil,8vo,Papel y cartón,6.7,9,Sí
+R0172,2026-06-05,U.E. Río Tomebamba,Cuenca,3ro BGU,Plástico,2.3,10,No
+R0103,2026-05-22,U.E. Río Tomebamba,Cuenca,10mo,Vidrio,2.9,35,Sí
+R0394,2026-07-24,Colegio Brisas del Mar,Portoviejo,8vo,Latas,0.4,32,Sí
+R0251,2026-06-19,U.E. Valle Sur,Loja,1ro BGU,Vidrio,0.1,35,Sí
+R0199,2026-06-12,Colegio Monte Verde,Quito,9no,Latas,1.1,23,No
+R0124,2026-05-22,Colegio Puerto Bonito,Machala,2do BGU,Papel y cartón,5.0,15,No
+R0018,2026-05-08,U.E. Río Tomebamba,Cuenca,8vo,Papel y cartón,6.6,13,No
+R0597,2026-09-11,U.E. Valle Sur,Loja,1ro BGU,Papel y cartón,8.5,29,Sí
+R0424,2026-07-31,Colegio Brisas del Mar,Portoviejo,1ro BGU,Latas,1.5,26,Sí
+R0363,2026-07-17,Colegio Brisas del Mar,Portoviejo,2do BGU,ORGÁNICO,9.9,27,Sí
+R0300,2026-07-03,U.E. Río Tomebamba,Cuenca,8vo,Papel y cartón,5.3,32,No
+R0221,2026-06-12,Colegio Puerto Bonito,Machala,3ro BGU,Papel y cartón,3.1,12,No
+R0624,2026-09-18,Colegio Brisas del Mar,Portoviejo,9no,Vidrio,1.7,18,Sí
+R0388,2026-07-24,U.E. Río Tomebamba,Cuenca,3ro BGU,Papel y cartón,4.8,21,No
+R0043,2026-05-15,U.E. Los Ceibos,Guayaquil,9no,Orgánico,,22,No
+R0346,2026-07-17,Colegio Monte Verde,Quito,10mo,Papel y cartón,9.7,14,No
+R0349,2026-07-17,Colegio Monte Verde,Quito,1ro BGU,Latas,4.3,9,No
+R0296,2026-07-03,Colegio Monte Verde,Quito,1ro BGU,Latas,1.8,33,Sí
+R0097,2026-05-22,Colegio Monte Verde,Quito,10mo,orgánico,7.8,24,Sí
+R0548,2026-09-04,Colegio Monte Verde,Quito,8vo,Vidrio,4.6,32,No
+R0188,2026-06-05,U.E. Valle Sur,Loja,3ro BGU,Vidrio,1.3,16,No
+R0601,2026-09-11,U.E. Valle Sur,Loja,10mo,Latas,0.1,29,Sí
+R0295,2026-07-03,Colegio Monte Verde,Quito,10mo,Latas,0.1,22,Sí
+R0184,2026-06-05,Colegio Brisas del Mar,Portoviejo,3ro BGU,Latas,0.1,15,No
+R0292,2026-07-03,U.E. Los Ceibos,Guayaquil,9no,Vidrio,0.1,38,Sí
+R0176,2026-06-05,u.e. río tomebamba,Cuenca,1ro BGU,Orgánico,7.4,40,Sí
+R0501,2026-08-21,Colegio Brisas del Mar,Portoviejo,8vo,Orgánico,8.2,27,Sí
+R0350,2026-07-17,U.E. Río Tomebamba,Cuenca,9no,Plástico,4.2,10,No
+R0521,2026-08-28,Colegio Monte Verde,Quito,2do BGU,Orgánico,9.2,18,No
+R0321,2026-07-10,U.E. Río Tomebamba,Cuenca,9no,Plástico,7.9,5,Sí
+R0619,2026-09-18,U.E. Río Tomebamba,Cuenca,3ro BGU,Vidrio,0.6,11,No
+R0414,2026-07-31,Colegio Monte Verde,Quito,10mo,Orgánico,"7,6",29,Sí
+R0061,2026-05-15,U.E. Río Tomebamba,Cuenca,1ro BGU,Orgánico,6.9,39,Sí
+R0004,08/05/2026,U.E. Los Ceibos,Guayaquil,2do BGU,Vidrio,0.3,17,Sí
+R0459,2026-08-07,Colegio Puerto Bonito,Machala,9no,Vidrio,3.3,22,No
+R0479,2026-08-14,U.E. Valle Sur,Loja,10mo,Papel y cartón,6.3,20,No
+R0189,2026-06-05,U.E. Valle Sur,Loja,10mo,Latas,0.1,14,Sí
+R0457,2026-08-07,Colegio Puerto Bonito,Machala,9no,Plástico,5.4,26,No
+R0340,2026-07-17,U.E. Los Ceibos,Guayaquil,10mo,Plástico,5.7,29,No
+R0569,04/09/2026,U.E. VALLE SUR,Loja,3ro BGU,Orgánico,9.5,40,Sí
+R0262,2026-06-26,U.E. Los Ceibos,Guayaquil,10mo,Vidrio,0.3,33,Sí
+R0065,2026-05-15,Colegio Brisas del Mar,Portoviejo,10mo,Vidrio,2.7,13,Sí
+R0405,2026-07-24,Colegio Puerto Bonito,Machala,10mo,Orgánico,9.0,13,Sí
+R0368,2026-07-17,U.E. Valle Sur,Loja,3ro BGU,Latas,0.1,5,No
+R0362,2026-07-17,Colegio Brisas del Mar,Portoviejo,8vo,Orgánico,10.0,28,Sí
+R0400,2026-07-24,U.E. Valle Sur,Loja,8vo,Orgánico,9.2,20,No
+R0167,2026-06-05,Colegio Monte Verde,Quito,9no,Vidrio,3.2,31,No
+R0052,2026-05-15,U.E. Río Tomebamba,Cuenca,3ro BGU,Plástico,1.4,9,Sí
+R0606,2026-09-11,Colegio Puerto Bonito,Machala,1ro BGU,Papel y cartón,8.1,31,Sí
+R0159,2026-06-05,U.E. Los Ceibos,Guayaquil,1ro BGU,Plástico,5.4,8,No
+R0119,2026-05-22,U.E. Valle Sur,Loja,8vo,Latas,3.6,18,No
+R0152,2026-05-29,U.E. Valle Sur,Loja,1ro BGU,Latas,"3,0",10,No
+R0139,2026-05-29,Colegio Brisas del Mar,Portoviejo,8vo,Papel y cartón,3.7,35,Sí
+R0455,2026-08-07,U.E. Valle Sur,Loja,10mo,Orgánico,9.0,14,No
+R0227,2026-06-19,U.E. Los Ceibos,Guayaquil,1ro BGU,Plástico,4.2,,Sí
+R0377,2026-07-24,U.E. Los Ceibos,Guayaquil,9no,Orgánico,11.1,32,Sí
+R0253,2026-06-19,U.E. Valle Sur,Loja,1ro BGU,Latas,1.1,36,Sí
+R0633,2026-09-18,Colegio Puerto Bonito,Machala,3ro BGU,Vidrio,5.1,14,No
+R0440,2026-08-07,Colegio Monte Verde,Quito,3ro BGU,Plástico,4.8,29,Sí
+R0525,28/08/2026,U.E. Río Tomebamba,Cuenca,10mo,Papel y cartón,,33,Sí
+R0269,2026-06-26,Colegio Monte Verde,Quito,1ro BGU,Papel y cartón,8.7,9,No
+R0088,2026-05-15,Colegio Puerto Bonito,Machala,10mo,Latas,0.1,6,No
+R0357,2026-07-17,Colegio Brisas del Mar,Portoviejo,8vo,Papel y cartón,6.3,22,No
+R0180,2026-06-05,Colegio Brisas del Mar,Portoviejo,9no,Papel y cartón,7.2,16,No
+R0444,2026-08-07,U.E. Río Tomebamba,Cuenca,8vo,Orgánico,12.2,24,No
+R0162,2026-06-05,U.E. Los Ceibos,Guayaquil,2do BGU,Vidrio,2.6,14,No
+R0472,2026-08-14,U.E. Río Tomebamba,Cuenca,3ro BGU,Vidrio,2.0,33,No
+R0110,2026-05-22,Colegio Brisas del Mar,Portoviejo,10mo,Latas,1.1,19,No
+R0035,2026-05-08,Colegio Puerto Bonito,Machala,9no,Vidrio,4.0,38,No
+R0538,2026-08-28,Colegio Puerto Bonito,Machala,9no,Papel y cartón,6.5,8,No
+R0048,2026-05-15,Colegio Monte Verde,Quito,9no,Latas,0.1,14,No
+R0427,2026-07-31,U.E. Valle Sur,Loja,10mo,Papel y cartón,8.5,12,Sí
+R0348,2026-07-17,Colegio Monte Verde,Quito,3ro BGU, Vidrio,0.1,40,No
+R0482,14/08/2026,Colegio Puerto Bonito,Machala,1ro BGU,Plástico,7.9,5,No
+R0279,2026-06-26,U.E. Río Tomebamba,Cuenca,9no,Orgánico,9.8,9,No
+R0104,2026-05-22,U.E. Río Tomebamba,Cuenca,2do BGU,Vidrio,0.9,15,Sí
+R0421,2026-07-31,Colegio Brisas del Mar,Portoviejo,10mo,Plástico,4.6,28,No
+R0333,2026-07-10,U.E. Valle Sur,Loja,3ro BGU,Plástico,3.6,13,No
+R0557,2026-09-04,Colegio Brisas del Mar,Portoviejo,1ro BGU,Plástico,7.9,22,Sí
+R0131,2026-05-29,Colegio Monte Verde,Quito,1ro BGU,Latas,0.9,25,No
+R0412,2026-07-31,colegio monte verde,Quito,2do BGU,,0.6,9,Sí
+R0603,2026-09-11,U.E. Valle Sur,Loja,3ro BGU,Orgánico,8.6,20,Sí
+R0543,2026-09-04,U.E. Los Ceibos,Guayaquil,9no,Papel y cartón,9.3,,No
+R0031,2026-05-08, Colegio Puerto Bonito,Machala,1ro BGU,Plástico,2.8,14,No
+R0560,2026-09-04,Colegio Brisas del Mar,Portoviejo,3ro BGU,,1.6,10,Sí
+R0537,2026-08-28,Colegio Puerto Bonito,Machala,9no,Plástico,6.0,18,No
+R0558,2026-09-04,Colegio Brisas del Mar,Portoviejo,8vo,Papel y cartón,8.1,36,No
+R0106,2026-05-22,U.E. Río Tomebamba,Cuenca,10mo,Orgánico,"8,6",13,No
+R0522,2026-08-28,U.E. Río Tomebamba,Cuenca,9no,Plástico,5.2,19,No
+R0257,2026-06-19,Colegio Puerto Bonito,Machala,1ro BGU,Vidrio,0.6,31,No
+R0602,2026-09-11,U.E. Valle Sur,Loja,1ro BGU,Orgánico,10.9,23,No
+R0143,2026-05-29,Colegio Brisas del Mar,Portoviejo,8vo,Orgánico,6.9,15,Sí
+R0113,2026-05-22,Colegio Brisas del Mar,Portoviejo,9no,Orgánico,9.3,21,No
+R0278,2026-06-26,U.E. Río Tomebamba,Cuenca,8vo,Vidrio,3.9,17,Sí
+R0403,2026-07-24,Colegio Puerto Bonito,Machala,1ro BGU,Papel y cartón,9.6,27,No
+R0275,2026-06-26,U.E. Río Tomebamba,Cuenca,8vo,Plástico,5.9,,Sí
+R0020,2026-05-08,Colegio Brisas del Mar,Portoviejo,9no,Plástico,2.2,40,No
+R0442,2026-08-07,U.E. Río Tomebamba,Cuenca,10mo,Vidrio,2.0,21,No
+R0237,19/06/2026,Colegio Monte Verde,Quito,8vo,Orgánico,7.8,34,Sí
+R0483,2026-08-14,Colegio Puerto Bonito,Machala,9no,papel y cartón,6.5,31,No
+R0561,2026-09-04,Colegio Brisas del Mar,Portoviejo,9no,Orgánico,10.2,30,Sí
+R0308,2026-07-03,U.E. Valle Sur,Loja,3ro BGU,Vidrio,0.1,27,Sí
+R0049,2026-05-15,Colegio Monte Verde,Quito,2do BGU,Latas,0.1,5,No
+R0118,2026-05-22,U.E. Valle Sur,Loja,10mo,Vidrio,3.1,6,No
+R0209,2026-06-12,Colegio Brisas del Mar,Portoviejo,10mo,Papel y cartón,4.5,36,No
+R0361,2026-07-17,Colegio Brisas del Mar,Portoviejo,3ro BGU,Latas,1.8,30,Sí
+R0464,2026-08-14,U.E. Los Ceibos,Guayaquil,3ro BGU,Latas,2.3,33,Sí
+R0495,2026-08-21,U.E. Río Tomebamba,Cuenca,1ro BGU,Vidrio,1.9,31,Sí
+R0609,2026-09-11,Colegio Puerto Bonito,Machala,1ro BGU,Orgánico,11.5,33,No
+R0323,2026-07-10,U.E. Río Tomebamba,Cuenca,2do BGU,Papel y cartón,6.1,15,Sí
+R0134,29/05/2026,U.E. Río Tomebamba,Cuenca,2do BGU,Vidrio,1.5,34,No
+R0206,2026-06-12,U.E. Río Tomebamba,Cuenca,3ro BGU,Orgánico,7.1,27,No
+R0125,2026-05-22,Colegio Puerto Bonito,Machala,8vo,Orgánico,6.9,5,No
+R0116,2026-05-22,U.E. Valle Sur,Loja,2do BGU,Plástico,3.9,22,No
+R0631,2026-09-18,Colegio Puerto Bonito,Machala,2do BGU,Papel y cartón,9.2,9,No
+R0319,2026-07-10,Colegio Monte Verde,Quito,8vo,Latas,1.0,20,Sí
+R0312,2026-07-03,Colegio Puerto Bonito,Machala,3ro BGU,Orgánico,,29,Sí
+R0053,2026-05-15,U.E. Río Tomebamba,Cuenca,9no,Papel y cartón,6.0,17,Sí
+R0265,2026-06-26,U.E. Los Ceibos,Guayaquil,8vo,Orgánico,9.0,28,Sí
+R0136,2026-05-29,u.e. río tomebamba,Cuenca,10mo,Orgánico,7.9,14,No
+R0598,2026-09-11,U.E. Valle Sur,Loja,3ro BGU,Papel y cartón,6.8,24,No
+R0391,2026-07-24,Colegio Brisas del Mar,Portoviejo,8vo,Papel y cartón,6.4,34,Sí
+R0130,2026-05-29,Colegio Monte Verde,Quito,8vo,Latas,1.6,19,No
+R0044,2026-05-15,U.E. Los Ceibos,Guayaquil,10mo,Orgánico,5.7,5,Sí
+R0302,2026-07-03,Colegio Brisas del Mar,Portoviejo,10mo,Papel y cartón,6.6,38,Sí
+R0330,2026-07-10,Colegio Brisas del Mar,Portoviejo,1ro BGU,Orgánico,7.6,26,No
+R0523,2026-08-28,U.E. Río Tomebamba,Cuenca,2do BGU,Plástico,5.5,8,No
+R0428,2026-07-31,U.E. Valle Sur,Loja,10mo, Vidrio,"2,7",15,Sí
+R0551,2026-09-04,Colegio Monte Verde,Quito,9no,Orgánico,9.6,6,No
+R0486,2026-08-21,U.E. Los Ceibos,Guayaquil,1ro BGU,Papel y cartón,7.4,14,No
+R0383,2026-07-24,Colegio Monte Verde,Quito,9no,Latas,2.4,7,No
+R0409,2026-07-31,Colegio Monte Verde,Quito,8vo,Papel y cartón,6.7,9,No
+R0612,2026-09-18,U.E. Los Ceibos,Guayaquil,1ro BGU,Papel y cartón,7.3,14,Sí
+R0039,2026-05-15,U.E. Los Ceibos,Guayaquil,8vo,Vidrio,2.2,23,Sí
+R0202,2026-06-12,Colegio Monte Verde,Quito,3ro BGU,Orgánico,"7,9",12,No
+R0374,2026-07-24,U.E. Los Ceibos,Guayaquil,9no,,5.4,39,No
+R0469,2026-08-14,Colegio Monte Verde,Quito,8vo,Latas,0.1,21,No
+R0546,2026-09-04,U.E. Los Ceibos,Guayaquil,1ro BGU,Latas,3.5,6,No
+R0320,2026-07-10,Colegio Monte Verde,Quito,9no,Orgánico,9.8,36,Sí
+R0095,2026-05-22,Colegio Monte Verde,Quito,9no,Papel y cartón,5.5,25,Sí
+R0438,2026-08-07,U.E. Los Ceibos,Guayaquil,1ro BGU,Orgánico,9.1,13,No
+R0175,2026-06-05,U.E. Río Tomebamba,Cuenca,8vo,Orgánico,9.6,14,No
+R0304,2026-07-03,Colegio Brisas del Mar,Portoviejo,3ro BGU,Latas,0.1,6,Sí
+R0186,2026-06-05,U.E. Valle Sur,Loja,1ro BGU,Papel y cartón,4.9,39,No
+R0015,2026-05-08,Colegio Monte Verde,Quito,3ro BGU,Latas,1.4,17,Sí
+R0263,2026-06-26,U.E. Los Ceibos,Guayaquil,2do BGU,Vidrio,2.7,38,Sí
+R0050,2026-05-15,U.E. Río Tomebamba,Cuenca,9no,Plástico,4.1,10,No
+R0054,2026-05-15,U.E. Río Tomebamba,Cuenca,10mo,Papel y cartón,7.7,26,No
+R0366,2026-07-17,U.E. Valle Sur,Loja,10mo,Vidrio,4.6,27,No
+R0431,2026-07-31,Colegio Puerto Bonito,Machala,9no,Vidrio,1.2,21,No
+R0432,2026-07-31,Colegio Puerto Bonito,Machala,9no,Orgánico,11.5,22,No
+R0288,2026-06-26, Colegio Puerto Bonito,Machala,3ro BGU,Latas,0.6,20,Sí
+R0372,2026-07-17,Colegio Puerto Bonito,Machala,2do BGU,Orgánico,9.2,16,No
+R0572,2026-09-11,U.E. Los Ceibos,Guayaquil,8vo,Papel y cartón,8.2,29,No
+R0022,2026-05-08,Colegio Brisas del Mar,Portoviejo,2do BGU,Papel y cartón,5.7,40,Sí
+R0544,2026-09-04,U.E. Los Ceibos,Guayaquil,10mo,Vidrio,1.4,13,No
+R0513,2026-08-28,U.E. Los Ceibos,Guayaquil,1ro BGU,Plástico,3.8,15,No
+R0636,2026-09-18,Colegio Puerto Bonito,Machala,10mo,Orgánico,12.4,14,Sí
+R0029,2026-05-08,U.E. Valle Sur,Loja,1ro BGU,Latas,1.9,27,Sí
+R0316,2026-07-10,U.E. Los Ceibos,Guayaquil,9no,Orgánico,9.3,16,No
+R0566,2026-09-04,U.E. Valle Sur,Loja,8vo,Latas,0.5,7,No
+R0590,2026-09-11,Colegio Brisas del Mar,Portoviejo,3ro BGU,Vidrio,0.1,34,No
+R0507,2026-08-21,Colegio Puerto Bonito,Machala,8vo,Papel y cartón,5.7,34,No
+R0330,2026-07-10,Colegio Brisas del Mar,Portoviejo,1ro BGU,Orgánico,7.6,26,No
+R0099,2026-05-22,U.E. Río Tomebamba,Cuenca,10mo,Plástico,"4,6",22,Sí
+R0337,2026-07-10,Colegio Puerto Bonito,Machala,2do BGU,Latas,1.6,18,Sí
+R0055,2026-05-15,U.E. Río Tomebamba,Cuenca,9no,Vidrio,0.9,38,No
+R0465,2026-08-14,U.E. Los Ceibos,Guayaquil,1ro BGU,Orgánico,10.0,,No
+R0289,2026-07-03,U.E. Los Ceibos,Guayaquil,9no,Plástico,4.0,37,No
+R0497,2026-08-21,U.E. Río Tomebamba,Cuenca,2do BGU,Orgánico,11.1,17,No
+R0556,2026-09-04,Colegio Brisas del Mar,Portoviejo,9no,Plástico,6.7,25,No
+R0185,2026-06-05,U.E. Valle Sur,Loja,10mo,Plástico,4.8,38,Sí
+R0013,2026-05-08,Colegio Monte Verde,Quito,8vo,Vidrio,0.9,36,Sí
+R0266,2026-06-26,U.E. Los Ceibos,Guayaquil,3ro BGU,Orgánico,7.4,11,No
+R0325,2026-07-10, U.E. Río Tomebamba,Cuenca,3ro BGU,Orgánico,6.3,32,No
+R0449,2026-08-07,Colegio Brisas del Mar,Portoviejo,3ro BGU,Vidrio,1.4,35,Sí
+R0246,2026-06-19,Colegio Brisas del Mar,Portoviejo,2do BGU,Vidrio,2.5,14,Sí
+R0359,2026-07-17,Colegio Brisas del Mar,Portoviejo,10mo,Vidrio,2.7,16,No
+R0627,2026-09-18,U.E. Valle Sur,Loja,10mo,Latas,2.5,7,No
