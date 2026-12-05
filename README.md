@@ -1,9 +1,11 @@
-# reciclaje_colegios_limpio
+Reciclaje en colegios del Ecuador · Equipo 07
 
-**Integrantes:** Alejandro Perez y Jorge Johnston
+Integrantes y roles: Alejandro Pérez (Dashboard) · Jorge Johnston (Database)
 
-**Pregunta:** ¿Qué ciudad recolectó más kilos en total entre mayo y septiembre de 2026?
+Tema: Ecología
 
-**Hallazgo principal:** Portoviejo recolectó más que cualquier otra ciudad, con 540,1 kg en total. Le siguen Loja (519,4 kg) y Cuenca (512,7 kg), y Quito queda última con 385,0 kg.
+Pregunta: ¿Qué ciudad recolectó más kilos en total entre mayo y septiembre de 2026?
 
-**Historia en Tableau:** https://public.tableau.com/views/historia_equipo07_ecologia/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
+Hallazgo principal: Portoviejo recolectó más que cualquier otra ciudad, con 540,1 kg en total. Le siguen Loja (519,4 kg) y Cuenca (512,7 kg), y Quito queda última con 385,0 kg.
+
+Historia en Tableau: Ver historia
