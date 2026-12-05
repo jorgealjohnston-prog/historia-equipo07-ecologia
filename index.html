@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reciclaje en colegios del Ecuador · Equipo 07</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<style>
+  :root{
+    --bg:#000; --bg2:#070707; --hair:rgba(255,255,255,.09); --hair2:rgba(255,255,255,.16);
+    --ink:#ededed; --muted:#8f8f8f; --dim:#5a5a5a;
+    --costa:#4f8cff; --sierra:#f5a524; --amazonia:#2dd4bf; --top:#ffffff;
+    --sans:"Inter","SF Pro Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.22,.8,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);
+    background-size:72px 72px;opacity:.35;mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 0%,transparent 75%)}
+  body::after{content:"";position:fixed;left:50%;top:-30vh;width:120vw;height:70vh;transform:translateX(-50%);pointer-events:none;z-index:0;
+    background:radial-gradient(closest-side,rgba(79,140,255,.10),transparent 70%)}
+  .wrap{width:min(1280px,100% - 48px);margin:0 auto;position:relative;z-index:1}
+  .mono{font-family:var(--mono)}
+  .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* Barra superior */
+  .top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(140%);background:rgba(0,0,0,.6);border-bottom:1px solid var(--hair)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:-.01em}
+  .brand i{width:18px;height:18px;border-radius:5px;background:conic-gradient(from 200deg,var(--costa),var(--sierra),var(--amazonia),var(--costa));display:block}
+  nav{display:flex;gap:2px}
+  nav button{all:unset;cursor:pointer;font-size:13.5px;color:var(--muted);padding:8px 14px;border-radius:8px;transition:color .25s,background .25s;white-space:nowrap}
+  nav button:hover{color:var(--ink)}
+  nav button[aria-selected="true"]{color:var(--ink);background:rgba(255,255,255,.07)}
+  nav button:focus-visible,.seg button:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--hair2);padding:5px 9px;border-radius:999px;white-space:nowrap}
+
+  /* Hero */
+  .hero{padding:72px 0 40px}
+  .hero h1{font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.045em;font-weight:600;max-width:15ch;margin-top:18px}
+  .hero h1 span{color:var(--muted)}
+  .hero p{color:var(--muted);font-size:16px;max-width:62ch;margin-top:20px;line-height:1.55}
+  .reveal{opacity:0;transform:translateY(14px);filter:blur(6px);animation:in .9s var(--ease) forwards}
+  .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+  @keyframes in{to{opacity:1;transform:none;filter:none}}
+
+  /* KPIs: tira con separadores de línea */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .kpi{padding:26px 22px 24px;border-left:1px solid var(--hair);position:relative}
+  .kpi:first-child{border-left:0;padding-left:0}
+  .kpi .v{font-size:clamp(26px,2.8vw,40px);font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:14px}
+  .kpi .v small{font-size:.45em;color:var(--muted);letter-spacing:0;margin-left:4px;font-weight:400}
+  .kpi .s{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+  /* Secciones */
+  section.page{display:none;padding:56px 0 24px}
+  section.page.on{display:block;animation:pg .7s var(--ease)}
+  @keyframes pg{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+  .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:20px;border-bottom:1px solid var(--hair);flex-wrap:wrap}
+  .shead h2{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.03em;margin-top:10px;max-width:30ch;line-height:1.15}
+  .shead p{color:var(--muted);font-size:14px;max-width:46ch;line-height:1.5}
+
+  /* Mapa */
+  .mapgrid{display:grid;grid-template-columns:1fr 340px;border-bottom:1px solid var(--hair)}
+  .stage{position:relative;height:680px;border-right:1px solid var(--hair);overflow:hidden}
+  #map{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .bar-ctrl{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:10px;padding:16px 18px;z-index:3;flex-wrap:wrap;pointer-events:none}
+  .seg{display:flex;border:1px solid var(--hair2);border-radius:10px;overflow:hidden;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);pointer-events:auto}
+  .seg button{all:unset;cursor:pointer;font-size:12px;color:var(--muted);padding:7px 12px;border-left:1px solid var(--hair);transition:color .2s,background .2s;white-space:nowrap}
+  .seg button:first-child{border-left:0}
+  .seg button:hover{color:var(--ink)}
+  .seg button.on{color:#000;background:var(--ink)}
+  .persp{position:absolute;left:18px;bottom:18px;z-index:3}
+  .persp .seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px}
+  .scale{position:absolute;right:18px;bottom:22px;z-index:2;display:flex;align-items:center;gap:10px;color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+  .scale i{display:block;width:90px;height:4px;border-radius:2px;background:linear-gradient(90deg,#222,#fff)}
+  .tip{position:absolute;pointer-events:none;background:rgba(0,0,0,.9);border:1px solid var(--hair2);font-size:12.5px;padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap;transform:translate(-50%,-125%);z-index:6}
+  .tip .mono{color:var(--muted);font-size:11px}
+
+  /* Modo cine */
+  .lb{position:absolute;left:0;right:0;height:0;background:#000;z-index:4;transition:height 1.1s var(--ease);pointer-events:none}
+  .lb.t{top:0}.lb.b{bottom:0}
+  .stage.cine .lb{height:7%}
+  .vig{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse 75% 70% at 38% 55%,transparent 45%,rgba(0,0,0,.85) 100%)}
+  .stage.cine .vig{opacity:1}
+  .stage.cine .bar-ctrl,.stage.cine .persp{opacity:.18;transition:opacity .6s ease}
+  .stage.cine .bar-ctrl:hover,.stage.cine .persp:hover{opacity:1}
+  .bar-ctrl,.persp{transition:opacity .6s ease}
+  .tcard{position:absolute;left:44px;bottom:15%;z-index:5;pointer-events:none;max-width:60%}
+  .tcard .k{font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s var(--ease)}
+  .tcard .n{font-size:clamp(44px,6.4vw,92px);font-weight:300;letter-spacing:-.05em;line-height:1;margin:10px 0 8px;white-space:nowrap}
+  .tcard .n span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(18px);transition:opacity 1s ease,filter 1.1s ease,transform 1.1s var(--ease)}
+  .tcard .v{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--ink);opacity:0;transition:opacity 1s ease}
+  .tcard .v i{display:inline-block;width:0;height:1px;background:currentColor;vertical-align:4px;margin-right:12px;transition:width 1.2s var(--ease)}
+  .tcard.on .k,.tcard.on .v{opacity:1;transform:none}
+  .tcard.on .n span{opacity:1;filter:none;transform:none}
+  .tcard.on .v i{width:56px}
+  .tcard.out{opacity:0;filter:blur(8px);transform:translateY(-10px);transition:opacity 1s ease,filter 1s ease,transform 1s var(--ease)}
+  /* Panel de detalle */
+  .detail{position:absolute;top:calc(7% + 14px);right:16px;bottom:calc(7% + 14px);width:350px;max-width:calc(100% - 32px);z-index:5;
+    background:rgba(8,8,8,.82);backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--hair2);border-radius:14px;overflow-y:auto;
+    transform:translateX(calc(100% + 40px)) scale(.98);opacity:0;transition:transform .75s var(--ease),opacity .5s ease}
+  .detail.open{transform:none;opacity:1}
+  .detail > div{padding:18px 20px;border-top:1px solid var(--hair);opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s var(--ease)}
+  .detail > div:first-child{border-top:0}
+  .detail.open > div{opacity:1;transform:none}
+  .detail.open > div:nth-child(2){transition-delay:.08s}.detail.open > div:nth-child(3){transition-delay:.14s}
+  .detail.open > div:nth-child(4){transition-delay:.2s}.detail.open > div:nth-child(5){transition-delay:.26s}
+  .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .dh h3{font-size:28px;font-weight:600;letter-spacing:-.035em;margin-top:8px}
+  .dh .meta{color:var(--muted);font-size:13px;margin-top:2px}
+  .x{all:unset;cursor:pointer;width:28px;height:28px;border:1px solid var(--hair2);border-radius:8px;display:grid;place-items:center;color:var(--muted);font-size:13px;flex:none;transition:color .2s,border-color .2s}
+  .x:hover{color:var(--ink);border-color:var(--ink)}
+  .big{font-size:46px;font-weight:500;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+  .big small{font-size:14px;color:var(--muted);letter-spacing:0;margin-left:6px}
+  .cmp{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.45}
+  .cmp b{color:var(--ink);font-weight:600}
+  .kv{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair);margin-top:14px}
+  .kv > div{padding:12px 0;border-bottom:1px solid var(--hair)}
+  .kv > div:nth-child(odd){padding-right:12px;border-right:1px solid var(--hair)}
+  .kv > div:nth-child(even){padding-left:14px}
+  .kv .v{font-size:19px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}
+  .mbar{display:grid;grid-template-columns:92px 1fr 62px;gap:10px;align-items:center;font-size:12.5px;padding:5px 0}
+  .mbar .t{height:3px;background:#1c1c1c;border-radius:2px;overflow:hidden}
+  .mbar .t i{display:block;height:100%;width:0;border-radius:2px;transition:width 1s var(--ease) .35s}
+  .mbar span:first-child{color:var(--muted)}
+  .mbar.top span:first-child{color:var(--ink)}
+  .mbar span:last-child{text-align:right;font-family:var(--mono);font-size:11.5px}
+  .mini{position:relative;height:130px;margin-top:8px}
+
+  /* HUD lateral */
+  .hud > div{padding:20px 22px;border-bottom:1px solid var(--hair)}
+  .hud > div:last-child{border-bottom:0}
+  .rk{all:unset;cursor:pointer;display:grid;grid-template-columns:22px 1fr auto;align-items:baseline;gap:8px;width:100%;padding:10px 0;border-bottom:1px solid var(--hair);transition:opacity .3s}
+  .rk:last-child{border-bottom:0}
+  .rank:hover .rk{opacity:.45}.rank .rk:hover{opacity:1}
+  .rk.sel{opacity:1!important}
+  .rk .n{font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .rk .c{font-size:14px}
+  .rk .c .dot{width:6px;height:6px}
+  .rk .k{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+  .rk .track{grid-column:2/4;height:2px;background:#161616;border-radius:2px;overflow:hidden;margin-top:6px}
+  .rk .track i{display:block;height:100%;border-radius:2px;transition:width .8s var(--ease)}
+  .rk.lead .k{color:var(--top);font-weight:600}
+  .badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;border:1px solid var(--hair2);color:var(--ink);padding:2px 5px;border-radius:4px;margin-left:6px;vertical-align:2px}
+  .regrow{display:grid;grid-template-columns:1fr auto;gap:6px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
+  .regrow:last-child{border-bottom:0}
+  .regrow .mono{font-size:12.5px}
+  .regrow small{grid-column:1/3;color:var(--dim);font-size:12px}
+  .note{color:var(--muted);font-size:13px;line-height:1.55}
+  .note b{color:var(--ink);font-weight:500}
+
+  /* Páginas de gráficos */
+  .split{display:grid;grid-template-columns:1.5fr 1fr;border-bottom:1px solid var(--hair)}
+  .split > div{padding:28px 0}
+  .split > div:first-child{padding-right:28px;border-right:1px solid var(--hair)}
+  .split > div:last-child{padding-left:28px}
+  .chartbox{position:relative;height:400px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  th{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:right;padding:0 0 10px;border-bottom:1px solid var(--hair2)}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:11px 0;border-bottom:1px solid var(--hair);text-align:right}
+  td.m{font-family:var(--mono);font-size:12.5px}
+  tr.max td{color:var(--top);font-weight:600}
+  .fallback{color:var(--muted);font-size:14px;padding:40px;text-align:center}
+  footer{border-top:1px solid var(--hair);margin-top:40px;padding:22px 0 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  footer strong{color:var(--ink);font-weight:500}
+  @media (max-width:1040px){
+    .kpis{grid-template-columns:repeat(2,1fr)}.kpi{border-left:0;padding-left:0;border-bottom:1px solid var(--hair)}
+    .mapgrid,.split{grid-template-columns:1fr}.stage{border-right:0;height:560px}
+    .split > div:first-child{padding-right:0;border-right:0;border-bottom:1px solid var(--hair)}.split > div:last-child{padding-left:0}
+    .detail{top:auto;height:62%;width:auto;left:16px}
+    nav button{padding:8px 9px;font-size:12.5px}.tag{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <div class="brand"><i></i>Equipo 07 <span style="color:var(--dim);font-weight:400">/ Reciclaje</span></div>
+    <nav role="tablist" aria-label="Páginas">
+      <button role="tab" data-page="mapa" aria-selected="true">Mapa</button>
+      <button role="tab" data-page="ciudades" aria-selected="false">Ciudades</button>
+      <button role="tab" data-page="cursos" aria-selected="false">Cursos</button>
+      <button role="tab" data-page="materiales" aria-selected="false">Materiales</button>
+    </nav>
+    <span class="tag">Datos simulados del curso</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="lbl reveal">Data Analytics &amp; Storytelling · Mayo — Septiembre 2026</div>
+    <h1 class="reveal d1">Portoviejo recolectó más: 540,1 kg. <span>Ganó por constancia.</span></h1>
+    <p class="reveal d2">636 registros de reciclaje de seis colegios del Ecuador, uno por ciudad. Portoviejo no tuvo las entregas más pesadas: tuvo las más frecuentes. Alejandro Pérez (Dashboard) y Jorge Johnston (Database).</p>
+  </header>
+  <section class="kpis reveal d3" id="kpis" aria-label="Indicadores clave"></section>
+</div>
+
+<main class="wrap">
+  <section class="page on" id="p-mapa" role="tabpanel">
+    <div class="shead">
+      <div><div class="lbl">01 — Mapa</div><h2>Costa y Sierra recolectan casi lo mismo; la diferencia está en cada ciudad</h2></div>
+      <p>Cada haz de luz es un colegio. Cambia la métrica, el mes o la perspectiva. Haz clic en una ciudad para acercarte y ver sus estadísticas.</p>
+    </div>
+    <div class="mapgrid">
+      <div class="stage" id="stage">
+        <canvas id="map" aria-label="Mapa 3D del Ecuador por regiones con una columna por ciudad"></canvas>
+        <div class="bar-ctrl">
+          <div class="seg" id="metric"><button data-m="sum" class="on">Total kg</button><button data-m="count">Entregas</button><button data-m="mean">Promedio</button></div>
+          <div class="seg" id="months"></div>
+        </div>
+        <div class="persp"><div class="seg" id="view">
+          <button data-v="top">Cenital</button><button data-v="iso" class="on">Isométrica</button><button data-v="low">Horizonte</button><button data-v="orbit">Órbita</button>
+        </div></div>
+        <div class="tip" id="tip"></div>
+        <div class="vig"></div><div class="lb t"></div><div class="lb b"></div>
+        <div class="tcard" id="tcard" aria-hidden="true"></div>
+        <aside class="detail" id="detail" aria-live="polite"></aside>
+      </div>
+      <aside class="hud">
+        <div><div class="lbl" id="rankTitle">Ranking</div><div class="rank" id="rank" style="margin-top:8px"></div></div>
+        <div><div class="lbl">Regiones</div><div id="regions" style="margin-top:8px"></div></div>
+        <div><p class="note" id="legend"></p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page" id="p-ciudades" role="tabpanel">
+    <div class="shead">
+      <div><div class="lbl">02 — Pregunta 1 · ¿Qué ciudad recolectó más kilos?</div><h2>Portoviejo recolectó más: 540,1 kg. Quito quedó última con 385,0 kg</h2></div>
+      <p>Total de kilos de mayo a septiembre. El color indica la región; el blanco marca el valor mayor.</p>
+    </div>
+    <div class="split"><div><div class="chartbox"><canvas id="c1"></canvas></div></div><div id="t1"></div></div>
+  </section>
+
+  <section class="page" id="p-cursos" role="tabpanel">
+    <div class="shead">
+      <div><div class="lbl">03 — Pregunta 2 · ¿Qué curso recicla más en promedio?</div><h2>Todos los cursos reciclan parecido: de 4,34 a 4,88 kg por entrega</h2></div>
+      <p>9no lidera, pero la diferencia con el último (0,54 kg) es mucho menor que la variación normal entre registros (≈ 3 kg).</p>
+    </div>
+    <div class="split"><div><div class="chartbox"><canvas id="c2"></canvas></div></div><div id="t2"></div></div>
+  </section>
+
+  <section class="page" id="p-materiales" role="tabpanel">
+    <div class="shead">
+      <div><div class="lbl">04 — Pregunta 3 · ¿Qué material es el más reciclado en cada ciudad?</div><h2>El orgánico es el más reciclado en las seis ciudades</h2></div>
+      <p>Kilos por material en cada ciudad. El segundo lugar cambia: plástico en Cuenca, papel y cartón en las demás.</p>
+    </div>
+    <div class="split"><div><div class="chartbox"><canvas id="c3"></canvas></div></div><div id="t3"></div></div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span id="foot"><strong>Datos simulados del curso.</strong> Fuente: 07_reciclaje_colegios, limpio (636 registros). Contorno y regiones simplificados.</span>
+    <span class="mono">Equipo 07 · 2026</span>
+  </footer>
+</div>
+
+<script>
+/* ---------- Datos del CSV limpio (dentro del archivo) ----------
+   [id, fecha, ciudad, curso, material, kg, estudiantes, campaña(1=Sí)] */
+const DATA = [["R0001","2026-05-08","Guayaquil","9no","Plástico",4.4,8,1],["R0002","2026-05-08","Guayaquil","8vo","Papel y cartón",5.0,9,0],["R0003","2026-05-08","Guayaquil","3ro BGU","Papel y cartón",4.3,9,0],["R0004","2026-05-08","Guayaquil","2do BGU","Vidrio",0.3,17,1],["R0005","2026-05-08","Guayaquil","8vo","Latas",5.1,33,0],["R0006","2026-05-08","Guayaquil","9no","Latas",0.9,14,1],["R0007","2026-05-08","Guayaquil","9no","Orgánico",6.3,7,0],["R0008","2026-05-08","Guayaquil","10mo","Orgánico",7.2,39,1],["R0009","2026-05-08","Quito","8vo","Plástico",5.3,11,0],["R0010","2026-05-08","Quito","1ro BGU","Plástico",4.6,null,0],["R0011","2026-05-08","Quito","9no","Papel y cartón",3.8,18,1],["R0012","2026-05-08","Quito","1ro BGU","Papel y cartón",6.1,11,1],["R0013","2026-05-08","Quito","8vo","Vidrio",0.9,36,1],["R0014","2026-05-08","Quito","3ro BGU","Vidrio",3.5,5,1],["R0015","2026-05-08","Quito","3ro BGU","Latas",1.4,17,1],["R0016","2026-05-08","Cuenca","8vo","Plástico",null,31,1],["R0017","2026-05-08","Cuenca","10mo","Plástico",1.0,40,0],["R0018","2026-05-08","Cuenca","8vo","Papel y cartón",6.6,13,0],["R0019","2026-05-08","Cuenca","3ro BGU","Sin dato",0.1,16,1],["R0020","2026-05-08","Portoviejo","9no","Plástico",2.2,40,0],["R0021","2026-05-08","Portoviejo","10mo","Plástico",3.5,25,0],["R0022","2026-05-08","Portoviejo","2do BGU","Papel y cartón",5.7,40,1],["R0023","2026-05-08","Portoviejo","8vo","Vidrio",2.8,17,0],["R0024","2026-05-08","Portoviejo","2do BGU","Vidrio",0.1,24,1],["R0025","2026-05-08","Portoviejo","3ro BGU","Orgánico",7.6,39,1],["R0026","2026-05-08","Loja","9no","Plástico",4.8,8,0],["R0027","2026-05-08","Loja","9no","Papel y cartón",3.0,11,1],["R0028","2026-05-08","Loja","2do BGU","Papel y cartón",4.1,8,0],["R0029","2026-05-08","Loja","1ro BGU","Latas",1.9,27,1],["R0030","2026-05-08","Loja","9no","Orgánico",7.4,30,1],["R0031","2026-05-08","Machala","1ro BGU","Plástico",2.8,14,0],["R0032","2026-05-08","Machala","3ro BGU","Plástico",3.0,29,1],["R0033","2026-05-08","Machala","8vo","Sin dato",null,25,1],["R0034","2026-05-08","Machala","2do BGU","Papel y cartón",5.7,34,0],["R0035","2026-05-08","Machala","9no","Vidrio",4.0,38,0],["R0036","2026-05-15","Guayaquil","3ro BGU","Plástico",3.7,39,0],["R0037","2026-05-15","Guayaquil","10mo","Papel y cartón",3.5,31,1],["R0038","2026-05-15","Guayaquil","3ro BGU","Papel y cartón",2.4,20,1],["R0039","2026-05-15","Guayaquil","8vo","Vidrio",2.2,23,1],["R0040","2026-05-15","Guayaquil","8vo","Latas",0.5,36,1],["R0041","2026-05-15","Guayaquil","1ro BGU","Latas",0.1,13,1],["R0042","2026-05-15","Guayaquil","8vo","Orgánico",6.4,30,0],["R0043","2026-05-15","Guayaquil","9no","Orgánico",null,22,0],["R0044","2026-05-15","Guayaquil","10mo","Orgánico",5.7,5,1],["R0045","2026-05-15","Guayaquil","1ro BGU","Orgánico",9.0,23,0],["R0046","2026-05-15","Quito","1ro BGU","Papel y cartón",3.0,10,1],["R0047","2026-05-15","Quito","9no","Vidrio",1.6,24,1],["R0048","2026-05-15","Quito","9no","Latas",0.1,14,0],["R0049","2026-05-15","Quito","2do BGU","Latas",0.1,5,0],["R0050","2026-05-15","Cuenca","9no","Plástico",4.1,10,0],["R0051","2026-05-15","Cuenca","10mo","Plástico",3.7,20,0],["R0052","2026-05-15","Cuenca","3ro BGU","Plástico",1.4,9,1],["R0053","2026-05-15","Cuenca","9no","Papel y cartón",6.0,17,1],["R0054","2026-05-15","Cuenca","10mo","Papel y cartón",7.7,26,0],["R0055","2026-05-15","Cuenca","9no","Vidrio",0.9,38,0],["R0056","2026-05-15","Cuenca","10mo","Vidrio",1.4,19,0],["R0057","2026-05-15","Cuenca","1ro BGU","Vidrio",1.8,29,1],["R0058","2026-05-15","Cuenca","10mo","Latas",1.4,19,1],["R0059","2026-05-15","Cuenca","1ro BGU","Latas",0.9,14,1],["R0060","2026-05-15","Cuenca","3ro BGU","Latas",null,32,1],["R0061","2026-05-15","Cuenca","1ro BGU","Orgánico",6.9,39,1],["R0062","2026-05-15","Cuenca","3ro BGU","Orgánico",7.6,14,1],["R0063","2026-05-15","Portoviejo","9no","Plástico",4.7,30,0],["R0064","2026-05-15","Portoviejo","8vo","Vidrio",1.4,13,1],["R0065","2026-05-15","Portoviejo","10mo","Vidrio",2.7,13,1],["R0066","2026-05-15","Portoviejo","2do BGU","Latas",0.9,24,0],["R0067","2026-05-15","Portoviejo","3ro BGU","Latas",0.1,33,1],["R0068","2026-05-15","Portoviejo","8vo","Orgánico",5.3,11,0],["R0069","2026-05-15","Portoviejo","1ro BGU","Orgánico",8.6,24,0],["R0070","2026-05-15","Loja","10mo","Plástico",3.9,12,0],["R0071","2026-05-15","Loja","3ro BGU","Plástico",3.8,18,1],["R0072","2026-05-15","Loja","8vo","Papel y cartón",5.7,5,0],["R0073","2026-05-15","Loja","9no","Papel y cartón",4.3,19,0],["R0074","2026-05-15","Loja","10mo","Papel y cartón",9.0,35,1],["R0075","2026-05-15","Loja","1ro BGU","Papel y cartón",3.8,25,1],["R0076","2026-05-15","Loja","3ro BGU","Papel y cartón",4.0,29,1],["R0077","2026-05-15","Loja","9no","Vidrio",1.8,8,1],["R0078","2026-05-15","Loja","10mo","Vidrio",1.1,37,1],["R0079","2026-05-15","Loja","10mo","Orgánico",7.7,24,0],["R0080","2026-05-15","Loja","3ro BGU","Orgánico",8.5,31,1],["R0081","2026-05-15","Machala","3ro BGU","Plástico",3.0,19,1],["R0082","2026-05-15","Machala","9no","Papel y cartón",5.6,30,0],["R0083","2026-05-15","Machala","10mo","Papel y cartón",5.6,8,0],["R0084","2026-05-15","Machala","2do BGU","Papel y cartón",5.6,18,1],["R0085","2026-05-15","Machala","9no","Vidrio",0.1,17,1],["R0086","2026-05-15","Machala","10mo","Vidrio",3.2,35,1],["R0087","2026-05-15","Machala","2do BGU","Vidrio",2.4,31,1],["R0088","2026-05-15","Machala","10mo","Latas",0.1,6,0],["R0089","2026-05-15","Machala","10mo","Orgánico",5.3,5,1],["R0090","2026-05-22","Guayaquil","8vo","Vidrio",1.5,25,1],["R0091","2026-05-22","Guayaquil","10mo","Latas",2.3,32,1],["R0092","2026-05-22","Guayaquil","3ro BGU","Latas",2.4,10,0],["R0093","2026-05-22","Guayaquil","8vo","Orgánico",7.0,10,0],["R0094","2026-05-22","Quito","2do BGU","Plástico",2.0,24,1],["R0095","2026-05-22","Quito","9no","Papel y cartón",5.5,25,1],["R0096","2026-05-22","Quito","2do BGU","Papel y cartón",3.7,36,1],["R0097","2026-05-22","Quito","10mo","Orgánico",7.8,24,1],["R0098","2026-05-22","Cuenca","9no","Plástico",2.0,29,0],["R0099","2026-05-22","Cuenca","10mo","Plástico",4.6,22,1],["R0100","2026-05-22","Cuenca","3ro BGU","Plástico",3.1,25,0],["R0101","2026-05-22","Cuenca","8vo","Papel y cartón",4.6,30,1],["R0102","2026-05-22","Cuenca","9no","Papel y cartón",5.7,7,0],["R0103","2026-05-22","Cuenca","10mo","Vidrio",2.9,35,1],["R0104","2026-05-22","Cuenca","2do BGU","Vidrio",0.9,15,1],["R0105","2026-05-22","Cuenca","3ro BGU","Vidrio",0.1,40,0],["R0106","2026-05-22","Cuenca","10mo","Orgánico",8.6,13,0],["R0107","2026-05-22","Portoviejo","8vo","Plástico",6.1,29,0],["R0108","2026-05-22","Portoviejo","9no","Papel y cartón",5.1,12,1],["R0109","2026-05-22","Portoviejo","1ro BGU","Papel y cartón",4.5,29,0],["R0110","2026-05-22","Portoviejo","10mo","Latas",1.1,19,0],["R0111","2026-05-22","Portoviejo","1ro BGU","Latas",0.4,17,1],["R0112","2026-05-22","Portoviejo","2do BGU","Latas",0.1,18,1],["R0113","2026-05-22","Portoviejo","9no","Orgánico",9.3,21,0],["R0114","2026-05-22","Portoviejo","3ro BGU","Orgánico",5.5,6,0],["R0115","2026-05-22","Loja","1ro BGU","Plástico",4.7,32,0],["R0116","2026-05-22","Loja","2do BGU","Plástico",3.9,22,0],["R0117","2026-05-22","Loja","9no","Papel y cartón",5.1,39,0],["R0118","2026-05-22","Loja","10mo","Vidrio",3.1,6,0],["R0119","2026-05-22","Loja","8vo","Latas",3.6,18,0],["R0120","2026-05-22","Loja","9no","Latas",3.1,6,0],["R0121","2026-05-22","Loja","10mo","Latas",0.1,33,0],["R0122","2026-05-22","Loja","9no","Orgánico",7.5,5,1],["R0123","2026-05-22","Machala","10mo","Plástico",2.2,30,0],["R0124","2026-05-22","Machala","2do BGU","Papel y cartón",5.0,15,0],["R0125","2026-05-22","Machala","8vo","Orgánico",6.9,5,0],["R0126","2026-05-22","Machala","3ro BGU","Orgánico",6.7,33,0],["R0127","2026-05-29","Guayaquil","9no","Latas",2.6,11,0],["R0128","2026-05-29","Guayaquil","1ro BGU","Orgánico",9.4,38,0],["R0129","2026-05-29","Quito","2do BGU","Plástico",5.9,33,0],["R0130","2026-05-29","Quito","8vo","Latas",1.6,19,0],["R0131","2026-05-29","Quito","1ro BGU","Latas",0.9,25,0],["R0132","2026-05-29","Quito","2do BGU","Orgánico",7.8,38,1],["R0133","2026-05-29","Cuenca","2do BGU","Papel y cartón",6.3,20,0],["R0134","2026-05-29","Cuenca","2do BGU","Vidrio",1.5,34,0],["R0135","2026-05-29","Cuenca","9no","Orgánico",8.0,32,0],["R0136","2026-05-29","Cuenca","10mo","Orgánico",7.9,14,0],["R0137","2026-05-29","Cuenca","3ro BGU","Orgánico",6.5,24,1],["R0138","2026-05-29","Portoviejo","2do BGU","Plástico",5.3,17,0],["R0139","2026-05-29","Portoviejo","8vo","Papel y cartón",3.7,35,1],["R0140","2026-05-29","Portoviejo","10mo","Papel y cartón",6.9,18,0],["R0141","2026-05-29","Portoviejo","1ro BGU","Papel y cartón",8.6,15,1],["R0142","2026-05-29","Portoviejo","1ro BGU","Vidrio",0.1,38,0],["R0143","2026-05-29","Portoviejo","8vo","Orgánico",6.9,15,1],["R0144","2026-05-29","Portoviejo","9no","Orgánico",8.3,13,0],["R0145","2026-05-29","Portoviejo","10mo","Orgánico",5.8,39,1],["R0146","2026-05-29","Loja","8vo","Papel y cartón",6.5,22,1],["R0147","2026-05-29","Loja","8vo","Vidrio",2.0,40,1],["R0148","2026-05-29","Loja","10mo","Vidrio",0.8,13,1],["R0149","2026-05-29","Loja","1ro BGU","Vidrio",2.8,40,0],["R0150","2026-05-29","Loja","8vo","Latas",0.1,34,1],["R0151","2026-05-29","Loja","10mo","Latas",1.5,10,1],["R0152","2026-05-29","Loja","1ro BGU","Latas",3.0,10,0],["R0153","2026-05-29","Machala","10mo","Plástico",4.5,18,1],["R0154","2026-05-29","Machala","1ro BGU","Vidrio",0.6,7,0],["R0155","2026-05-29","Machala","2do BGU","Vidrio",1.6,33,0],["R0156","2026-05-29","Machala","3ro BGU","Vidrio",2.0,33,1],["R0157","2026-05-29","Machala","9no","Latas",1.2,14,0],["R0158","2026-05-29","Machala","2do BGU","Orgánico",8.3,37,0],["R0159","2026-06-05","Guayaquil","1ro BGU","Plástico",5.4,8,0],["R0160","2026-06-05","Guayaquil","8vo","Papel y cartón",5.4,21,0],["R0161","2026-06-05","Guayaquil","1ro BGU","Vidrio",4.4,26,0],["R0162","2026-06-05","Guayaquil","2do BGU","Vidrio",2.6,14,0],["R0163","2026-06-05","Guayaquil","3ro BGU","Vidrio",4.0,21,0],["R0164","2026-06-05","Guayaquil","2do BGU","Latas",0.1,31,1],["R0165","2026-06-05","Guayaquil","2do BGU","Orgánico",7.7,22,1],["R0166","2026-06-05","Quito","8vo","Plástico",0.7,12,0],["R0167","2026-06-05","Quito","9no","Vidrio",3.2,31,0],["R0168","2026-06-05","Quito","2do BGU","Vidrio",1.7,24,0],["R0169","2026-06-05","Quito","3ro BGU","Latas",2.4,14,1],["R0170","2026-06-05","Cuenca","9no","Plástico",3.8,17,0],["R0171","2026-06-05","Cuenca","10mo","Plástico",4.8,23,1],["R0172","2026-06-05","Cuenca","3ro BGU","Plástico",2.3,10,0],["R0173","2026-06-05","Cuenca","10mo","Vidrio",2.6,37,0],["R0174","2026-06-05","Cuenca","8vo","Latas",2.8,6,1],["R0175","2026-06-05","Cuenca","8vo","Orgánico",9.6,14,0],["R0176","2026-06-05","Cuenca","1ro BGU","Orgánico",7.4,40,1],["R0177","2026-06-05","Portoviejo","2do BGU","Plástico",2.9,26,0],["R0178","2026-06-05","Portoviejo","3ro BGU","Plástico",5.1,12,1],["R0179","2026-06-05","Portoviejo","8vo","Papel y cartón",4.8,29,1],["R0180","2026-06-05","Portoviejo","9no","Papel y cartón",7.2,16,0],["R0181","2026-06-05","Portoviejo","8vo","Vidrio",1.8,23,1],["R0182","2026-06-05","Portoviejo","10mo","Sin dato",2.6,31,0],["R0183","2026-06-05","Portoviejo","8vo","Latas",3.0,37,0],["R0184","2026-06-05","Portoviejo","3ro BGU","Latas",0.1,15,0],["R0185","2026-06-05","Loja","10mo","Plástico",4.8,38,1],["R0186","2026-06-05","Loja","1ro BGU","Papel y cartón",4.9,39,0],["R0187","2026-06-05","Loja","9no","Vidrio",2.7,6,0],["R0188","2026-06-05","Loja","3ro BGU","Vidrio",1.3,16,0],["R0189","2026-06-05","Loja","10mo","Latas",0.1,14,1],["R0190","2026-06-05","Machala","2do BGU","Vidrio",0.1,11,0],["R0191","2026-06-05","Machala","10mo","Latas",0.1,35,0],["R0192","2026-06-12","Guayaquil","8vo","Papel y cartón",7.6,38,0],["R0193","2026-06-12","Guayaquil","2do BGU","Papel y cartón",6.2,35,0],["R0194","2026-06-12","Guayaquil","8vo","Vidrio",0.6,36,0],["R0195","2026-06-12","Guayaquil","2do BGU","Vidrio",2.5,20,0],["R0196","2026-06-12","Guayaquil","1ro BGU","Orgánico",7.7,32,1],["R0197","2026-06-12","Quito","8vo","Plástico",5.7,20,0],["R0198","2026-06-12","Quito","9no","Papel y cartón",4.2,16,0],["R0199","2026-06-12","Quito","9no","Latas",1.1,23,0],["R0200","2026-06-12","Quito","8vo","Orgánico",null,17,0],["R0201","2026-06-12","Quito","10mo","Orgánico",7.3,31,0],["R0202","2026-06-12","Quito","3ro BGU","Orgánico",7.9,12,0],["R0203","2026-06-12","Cuenca","3ro BGU","Vidrio",2.0,22,0],["R0204","2026-06-12","Cuenca","2do BGU","Latas",0.1,38,1],["R0205","2026-06-12","Cuenca","9no","Orgánico",null,22,0],["R0206","2026-06-12","Cuenca","3ro BGU","Orgánico",7.1,27,0],["R0207","2026-06-12","Portoviejo","8vo","Plástico",5.4,27,0],["R0208","2026-06-12","Portoviejo","1ro BGU","Plástico",0.8,11,1],["R0209","2026-06-12","Portoviejo","10mo","Papel y cartón",4.5,36,0],["R0210","2026-06-12","Portoviejo","3ro BGU","Papel y cartón",6.1,7,1],["R0211","2026-06-12","Portoviejo","3ro BGU","Vidrio",0.1,33,0],["R0212","2026-06-12","Portoviejo","3ro BGU","Latas",0.3,28,0],["R0213","2026-06-12","Portoviejo","9no","Orgánico",6.2,null,1],["R0214","2026-06-12","Loja","10mo","Plástico",2.5,13,1],["R0215","2026-06-12","Loja","10mo","Vidrio",0.2,19,0],["R0216","2026-06-12","Loja","1ro BGU","Latas",0.1,38,0],["R0217","2026-06-12","Loja","2do BGU","Latas",0.2,11,0],["R0218","2026-06-12","Loja","1ro BGU","Sin dato",9.1,23,0],["R0219","2026-06-12","Machala","10mo","Papel y cartón",6.9,40,0],["R0220","2026-06-12","Machala","2do BGU","Papel y cartón",6.7,19,1],["R0221","2026-06-12","Machala","3ro BGU","Papel y cartón",3.1,12,0],["R0222","2026-06-12","Machala","9no","Vidrio",1.4,40,1],["R0223","2026-06-12","Machala","1ro BGU","Vidrio",0.1,27,1],["R0224","2026-06-12","Machala","3ro BGU","Vidrio",1.8,22,0],["R0225","2026-06-12","Machala","10mo","Orgánico",5.6,40,1],["R0226","2026-06-19","Guayaquil","10mo","Plástico",3.7,19,0],["R0227","2026-06-19","Guayaquil","1ro BGU","Plástico",4.2,null,1],["R0228","2026-06-19","Guayaquil","8vo","Papel y cartón",7.8,37,0],["R0229","2026-06-19","Guayaquil","9no","Vidrio",0.1,21,1],["R0230","2026-06-19","Guayaquil","8vo","Latas",0.1,20,1],["R0231","2026-06-19","Guayaquil","8vo","Orgánico",9.0,37,0],["R0232","2026-06-19","Quito","8vo","Plástico",null,25,1],["R0233","2026-06-19","Quito","3ro BGU","Plástico",5.4,6,0],["R0234","2026-06-19","Quito","8vo","Vidrio",2.6,10,0],["R0235","2026-06-19","Quito","9no","Latas",1.6,13,0],["R0236","2026-06-19","Quito","10mo","Latas",0.5,28,0],["R0237","2026-06-19","Quito","8vo","Orgánico",7.8,34,1],["R0238","2026-06-19","Quito","3ro BGU","Orgánico",7.1,11,1],["R0239","2026-06-19","Cuenca","8vo","Plástico",5.9,37,1],["R0240","2026-06-19","Cuenca","3ro BGU","Plástico",5.6,30,0],["R0241","2026-06-19","Cuenca","9no","Papel y cartón",8.6,28,0],["R0242","2026-06-19","Cuenca","8vo","Vidrio",1.6,40,0],["R0243","2026-06-19","Cuenca","9no","Latas",3.2,13,0],["R0244","2026-06-19","Portoviejo","8vo","Plástico",3.9,9,0],["R0245","2026-06-19","Portoviejo","9no","Papel y cartón",6.7,38,0],["R0246","2026-06-19","Portoviejo","2do BGU","Vidrio",2.5,14,1],["R0247","2026-06-19","Portoviejo","10mo","Latas",1.1,23,1],["R0248","2026-06-19","Loja","8vo","Plástico",5.0,12,1],["R0249","2026-06-19","Loja","9no","Papel y cartón",5.2,22,0],["R0250","2026-06-19","Loja","3ro BGU","Papel y cartón",8.9,27,1],["R0251","2026-06-19","Loja","1ro BGU","Vidrio",0.1,35,1],["R0252","2026-06-19","Loja","8vo","Latas",2.1,35,1],["R0253","2026-06-19","Loja","1ro BGU","Latas",1.1,36,1],["R0254","2026-06-19","Loja","1ro BGU","Orgánico",7.5,24,0],["R0255","2026-06-19","Loja","2do BGU","Orgánico",9.4,20,1],["R0256","2026-06-19","Machala","3ro BGU","Plástico",6.1,5,0],["R0257","2026-06-19","Machala","1ro BGU","Vidrio",0.6,31,0],["R0258","2026-06-19","Machala","10mo","Orgánico",10.1,7,1],["R0259","2026-06-26","Guayaquil","10mo","Plástico",5.4,23,1],["R0260","2026-06-26","Guayaquil","1ro BGU","Papel y cartón",6.3,12,0],["R0261","2026-06-26","Guayaquil","2do BGU","Papel y cartón",4.9,28,1],["R0262","2026-06-26","Guayaquil","10mo","Vidrio",0.3,33,1],["R0263","2026-06-26","Guayaquil","2do BGU","Vidrio",2.7,38,1],["R0264","2026-06-26","Guayaquil","9no","Latas",1.1,21,0],["R0265","2026-06-26","Guayaquil","8vo","Orgánico",9.0,28,1],["R0266","2026-06-26","Guayaquil","3ro BGU","Orgánico",7.4,11,0],["R0267","2026-06-26","Quito","8vo","Papel y cartón",4.9,39,1],["R0268","2026-06-26","Quito","10mo","Papel y cartón",6.5,40,1],["R0269","2026-06-26","Quito","1ro BGU","Papel y cartón",8.7,9,0],["R0270","2026-06-26","Quito","8vo","Vidrio",0.1,null,0],["R0271","2026-06-26","Quito","10mo","Vidrio",1.0,31,0],["R0272","2026-06-26","Quito","9no","Latas",2.4,32,1],["R0273","2026-06-26","Quito","10mo","Orgánico",9.3,14,1],["R0274","2026-06-26","Quito","1ro BGU","Orgánico",10.2,21,1],["R0275","2026-06-26","Cuenca","8vo","Plástico",5.9,null,1],["R0276","2026-06-26","Cuenca","3ro BGU","Plástico",6.2,17,0],["R0277","2026-06-26","Cuenca","8vo","Papel y cartón",6.1,29,1],["R0278","2026-06-26","Cuenca","8vo","Vidrio",3.9,17,1],["R0279","2026-06-26","Cuenca","9no","Orgánico",9.8,9,0],["R0280","2026-06-26","Portoviejo","3ro BGU","Plástico",4.2,31,0],["R0281","2026-06-26","Portoviejo","8vo","Vidrio",0.6,35,1],["R0282","2026-06-26","Portoviejo","9no","Vidrio",2.6,23,1],["R0283","2026-06-26","Portoviejo","1ro BGU","Latas",1.5,16,0],["R0284","2026-06-26","Portoviejo","1ro BGU","Orgánico",10.0,5,1],["R0285","2026-06-26","Loja","3ro BGU","Latas",1.2,27,0],["R0286","2026-06-26","Loja","2do BGU","Orgánico",9.4,33,0],["R0287","2026-06-26","Machala","1ro BGU","Latas",0.6,27,0],["R0288","2026-06-26","Machala","3ro BGU","Latas",0.6,20,1],["R0289","2026-07-03","Guayaquil","9no","Plástico",4.0,37,0],["R0290","2026-07-03","Guayaquil","1ro BGU","Plástico",3.9,27,1],["R0291","2026-07-03","Guayaquil","10mo","Papel y cartón",5.2,10,1],["R0292","2026-07-03","Guayaquil","9no","Vidrio",0.1,38,1],["R0293","2026-07-03","Guayaquil","1ro BGU","Vidrio",0.4,32,0],["R0294","2026-07-03","Quito","3ro BGU","Papel y cartón",7.9,6,0],["R0295","2026-07-03","Quito","10mo","Latas",0.1,22,1],["R0296","2026-07-03","Quito","1ro BGU","Latas",1.8,33,1],["R0297","2026-07-03","Quito","1ro BGU","Orgánico",6.1,30,0],["R0298","2026-07-03","Quito","3ro BGU","Orgánico",12.3,40,0],["R0299","2026-07-03","Cuenca","8vo","Plástico",3.6,37,1],["R0300","2026-07-03","Cuenca","8vo","Papel y cartón",5.3,32,0],["R0301","2026-07-03","Cuenca","1ro BGU","Latas",null,10,0],["R0302","2026-07-03","Portoviejo","10mo","Papel y cartón",6.6,38,1],["R0303","2026-07-03","Portoviejo","8vo","Latas",0.1,19,1],["R0304","2026-07-03","Portoviejo","3ro BGU","Latas",0.1,6,1],["R0305","2026-07-03","Portoviejo","9no","Orgánico",10.4,13,1],["R0306","2026-07-03","Loja","10mo","Papel y cartón",8.3,21,0],["R0307","2026-07-03","Loja","9no","Vidrio",1.2,21,1],["R0308","2026-07-03","Loja","3ro BGU","Vidrio",0.1,27,1],["R0309","2026-07-03","Loja","1ro BGU","Latas",2.5,25,0],["R0310","2026-07-03","Loja","2do BGU","Orgánico",9.0,35,1],["R0311","2026-07-03","Machala","1ro BGU","Vidrio",0.1,39,0],["R0312","2026-07-03","Machala","3ro BGU","Orgánico",null,29,1],["R0313","2026-07-10","Guayaquil","8vo","Plástico",2.8,13,0],["R0314","2026-07-10","Guayaquil","9no","Papel y cartón",4.3,35,0],["R0315","2026-07-10","Guayaquil","10mo","Papel y cartón",5.2,38,0],["R0316","2026-07-10","Guayaquil","9no","Orgánico",9.3,16,0],["R0317","2026-07-10","Quito","2do BGU","Plástico",4.4,13,1],["R0318","2026-07-10","Quito","1ro BGU","Vidrio",0.9,null,0],["R0319","2026-07-10","Quito","8vo","Latas",1.0,20,1],["R0320","2026-07-10","Quito","9no","Orgánico",9.8,36,1],["R0321","2026-07-10","Cuenca","9no","Plástico",7.9,5,1],["R0322","2026-07-10","Cuenca","2do BGU","Plástico",4.8,11,1],["R0323","2026-07-10","Cuenca","2do BGU","Papel y cartón",6.1,15,1],["R0324","2026-07-10","Cuenca","2do BGU","Vidrio",2.0,39,1],["R0325","2026-07-10","Cuenca","3ro BGU","Orgánico",6.3,32,0],["R0326","2026-07-10","Portoviejo","3ro BGU","Papel y cartón",7.2,36,0],["R0327","2026-07-10","Portoviejo","3ro BGU","Vidrio",0.1,16,1],["R0328","2026-07-10","Portoviejo","8vo","Latas",1.7,39,0],["R0329","2026-07-10","Portoviejo","10mo","Latas",0.7,7,1],["R0330","2026-07-10","Portoviejo","1ro BGU","Orgánico",7.6,26,0],["R0331","2026-07-10","Loja","8vo","Plástico",3.7,20,1],["R0332","2026-07-10","Loja","10mo","Plástico",3.4,36,1],["R0333","2026-07-10","Loja","3ro BGU","Plástico",3.6,13,0],["R0334","2026-07-10","Loja","8vo","Vidrio",0.7,20,0],["R0335","2026-07-10","Machala","10mo","Plástico",6.2,38,1],["R0336","2026-07-10","Machala","9no","Vidrio",0.8,24,0],["R0337","2026-07-10","Machala","2do BGU","Latas",1.6,18,1],["R0338","2026-07-10","Machala","1ro BGU","Orgánico",11.7,21,0],["R0339","2026-07-17","Guayaquil","8vo","Plástico",5.3,28,1],["R0340","2026-07-17","Guayaquil","10mo","Plástico",5.7,29,0],["R0341","2026-07-17","Guayaquil","3ro BGU","Plástico",7.6,26,1],["R0342","2026-07-17","Guayaquil","9no","Papel y cartón",7.4,32,0],["R0343","2026-07-17","Guayaquil","1ro BGU","Vidrio",0.3,10,0],["R0344","2026-07-17","Guayaquil","8vo","Latas",1.5,17,0],["R0345","2026-07-17","Guayaquil","10mo","Orgánico",9.0,21,1],["R0346","2026-07-17","Quito","10mo","Papel y cartón",9.7,14,0],["R0347","2026-07-17","Quito","8vo","Vidrio",0.3,12,0],["R0348","2026-07-17","Quito","3ro BGU","Vidrio",0.1,40,0],["R0349","2026-07-17","Quito","1ro BGU","Latas",4.3,9,0],["R0350","2026-07-17","Cuenca","9no","Plástico",4.2,10,0],["R0351","2026-07-17","Cuenca","2do BGU","Plástico",2.4,15,0],["R0352","2026-07-17","Cuenca","8vo","Papel y cartón",6.4,23,0],["R0353","2026-07-17","Cuenca","2do BGU","Papel y cartón",8.6,17,0],["R0354","2026-07-17","Cuenca","3ro BGU","Orgánico",8.8,11,0],["R0355","2026-07-17","Portoviejo","10mo","Plástico",5.7,9,0],["R0356","2026-07-17","Portoviejo","2do BGU","Plástico",4.5,18,0],["R0357","2026-07-17","Portoviejo","8vo","Papel y cartón",6.3,22,0],["R0358","2026-07-17","Portoviejo","9no","Papel y cartón",6.9,9,0],["R0359","2026-07-17","Portoviejo","10mo","Vidrio",2.7,16,0],["R0360","2026-07-17","Portoviejo","2do BGU","Vidrio",1.3,31,1],["R0361","2026-07-17","Portoviejo","3ro BGU","Latas",1.8,30,1],["R0362","2026-07-17","Portoviejo","8vo","Orgánico",10.0,28,1],["R0363","2026-07-17","Portoviejo","2do BGU","Orgánico",9.9,27,1],["R0364","2026-07-17","Loja","1ro BGU","Plástico",3.7,30,1],["R0365","2026-07-17","Loja","8vo","Vidrio",3.6,18,1],["R0366","2026-07-17","Loja","10mo","Vidrio",4.6,27,0],["R0367","2026-07-17","Loja","1ro BGU","Vidrio",1.0,null,0],["R0368","2026-07-17","Loja","3ro BGU","Latas",0.1,5,0],["R0369","2026-07-17","Machala","9no","Papel y cartón",6.8,26,0],["R0370","2026-07-17","Machala","10mo","Vidrio",4.1,20,0],["R0371","2026-07-17","Machala","2do BGU","Latas",0.8,8,1],["R0372","2026-07-17","Machala","2do BGU","Orgánico",9.2,16,0],["R0373","2026-07-24","Guayaquil","2do BGU","Sin dato",5.4,19,0],["R0374","2026-07-24","Guayaquil","9no","Sin dato",5.4,39,0],["R0375","2026-07-24","Guayaquil","2do BGU","Vidrio",0.6,39,1],["R0376","2026-07-24","Guayaquil","3ro BGU","Vidrio",0.6,20,0],["R0377","2026-07-24","Guayaquil","9no","Orgánico",11.1,32,1],["R0378","2026-07-24","Quito","9no","Plástico",3.4,14,1],["R0379","2026-07-24","Quito","2do BGU","Papel y cartón",5.7,35,1],["R0380","2026-07-24","Quito","8vo","Vidrio",2.5,10,1],["R0381","2026-07-24","Quito","9no","Vidrio",2.4,8,0],["R0382","2026-07-24","Quito","2do BGU","Vidrio",0.1,23,0],["R0383","2026-07-24","Quito","9no","Latas",2.4,7,0],["R0384","2026-07-24","Cuenca","8vo","Plástico",4.8,9,0],["R0385","2026-07-24","Cuenca","10mo","Plástico",4.3,32,0],["R0386","2026-07-24","Cuenca","1ro BGU","Plástico",4.5,9,0],["R0387","2026-07-24","Cuenca","9no","Papel y cartón",7.7,19,1],["R0388","2026-07-24","Cuenca","3ro BGU","Papel y cartón",4.8,21,0],["R0389","2026-07-24","Cuenca","9no","Vidrio",1.7,9,1],["R0390","2026-07-24","Cuenca","3ro BGU","Orgánico",10.4,26,0],["R0391","2026-07-24","Portoviejo","8vo","Papel y cartón",6.4,34,1],["R0392","2026-07-24","Portoviejo","10mo","Vidrio",3.4,34,0],["R0393","2026-07-24","Portoviejo","2do BGU","Vidrio",0.1,23,0],["R0394","2026-07-24","Portoviejo","8vo","Latas",0.4,32,1],["R0395","2026-07-24","Loja","9no","Plástico",9.0,14,0],["R0396","2026-07-24","Loja","10mo","Plástico",4.3,32,1],["R0397","2026-07-24","Loja","8vo","Papel y cartón",7.4,19,0],["R0398","2026-07-24","Loja","9no","Papel y cartón",7.5,13,0],["R0399","2026-07-24","Loja","2do BGU","Vidrio",2.4,6,1],["R0400","2026-07-24","Loja","8vo","Orgánico",9.2,20,0],["R0401","2026-07-24","Loja","3ro BGU","Orgánico",8.8,32,1],["R0402","2026-07-24","Machala","10mo","Papel y cartón",4.8,6,1],["R0403","2026-07-24","Machala","1ro BGU","Papel y cartón",9.6,27,0],["R0404","2026-07-24","Machala","10mo","Latas",0.1,8,1],["R0405","2026-07-24","Machala","10mo","Orgánico",9.0,13,1],["R0406","2026-07-31","Guayaquil","10mo","Plástico",6.2,8,1],["R0407","2026-07-31","Guayaquil","1ro BGU","Papel y cartón",8.0,14,1],["R0408","2026-07-31","Guayaquil","1ro BGU","Latas",0.1,9,1],["R0409","2026-07-31","Quito","8vo","Papel y cartón",6.7,9,0],["R0410","2026-07-31","Quito","3ro BGU","Papel y cartón",9.6,29,0],["R0411","2026-07-31","Quito","10mo","Sin dato",2.2,18,1],["R0412","2026-07-31","Quito","2do BGU","Sin dato",0.6,9,1],["R0413","2026-07-31","Quito","3ro BGU","Latas",0.1,20,0],["R0414","2026-07-31","Quito","10mo","Orgánico",7.6,29,1],["R0415","2026-07-31","Cuenca","2do BGU","Plástico",3.8,8,0],["R0416","2026-07-31","Cuenca","1ro BGU","Papel y cartón",7.5,31,1],["R0417","2026-07-31","Cuenca","2do BGU","Papel y cartón",7.1,24,0],["R0418","2026-07-31","Cuenca","2do BGU","Latas",0.5,29,0],["R0419","2026-07-31","Cuenca","3ro BGU","Latas",1.5,27,1],["R0420","2026-07-31","Cuenca","8vo","Orgánico",13.3,14,1],["R0421","2026-07-31","Portoviejo","10mo","Plástico",4.6,28,0],["R0422","2026-07-31","Portoviejo","1ro BGU","Vidrio",1.1,14,0],["R0423","2026-07-31","Portoviejo","10mo","Latas",0.1,32,1],["R0424","2026-07-31","Portoviejo","1ro BGU","Latas",1.5,26,1],["R0425","2026-07-31","Loja","2do BGU","Plástico",4.4,11,1],["R0426","2026-07-31","Loja","3ro BGU","Plástico",6.1,26,0],["R0427","2026-07-31","Loja","10mo","Papel y cartón",8.5,12,1],["R0428","2026-07-31","Loja","10mo","Vidrio",2.7,15,1],["R0429","2026-07-31","Loja","1ro BGU","Orgánico",9.5,21,1],["R0430","2026-07-31","Machala","8vo","Plástico",6.9,29,1],["R0431","2026-07-31","Machala","9no","Vidrio",1.2,21,0],["R0432","2026-07-31","Machala","9no","Orgánico",11.5,22,0],["R0433","2026-07-31","Machala","10mo","Orgánico",8.0,23,0],["R0434","2026-08-07","Guayaquil","10mo","Plástico",4.5,22,1],["R0435","2026-08-07","Guayaquil","10mo","Papel y cartón",4.8,34,0],["R0436","2026-08-07","Guayaquil","10mo","Vidrio",3.6,19,1],["R0437","2026-08-07","Guayaquil","2do BGU","Vidrio",4.2,null,0],["R0438","2026-08-07","Guayaquil","1ro BGU","Orgánico",9.1,13,0],["R0439","2026-08-07","Quito","8vo","Plástico",5.2,17,1],["R0440","2026-08-07","Quito","3ro BGU","Plástico",4.8,29,1],["R0441","2026-08-07","Quito","2do BGU","Vidrio",null,6,1],["R0442","2026-08-07","Cuenca","10mo","Vidrio",2.0,21,0],["R0443","2026-08-07","Cuenca","1ro BGU","Latas",0.8,11,1],["R0444","2026-08-07","Cuenca","8vo","Orgánico",12.2,24,0],["R0445","2026-08-07","Portoviejo","10mo","Plástico",4.7,18,1],["R0446","2026-08-07","Portoviejo","1ro BGU","Plástico",4.5,23,0],["R0447","2026-08-07","Portoviejo","9no","Sin dato",7.8,38,0],["R0448","2026-08-07","Portoviejo","2do BGU","Papel y cartón",5.9,34,0],["R0449","2026-08-07","Portoviejo","3ro BGU","Vidrio",1.4,35,1],["R0450","2026-08-07","Portoviejo","8vo","Latas",0.3,16,1],["R0451","2026-08-07","Portoviejo","3ro BGU","Orgánico",7.7,36,0],["R0452","2026-08-07","Loja","2do BGU","Plástico",2.7,38,0],["R0453","2026-08-07","Loja","1ro BGU","Papel y cartón",7.2,22,1],["R0454","2026-08-07","Loja","2do BGU","Papel y cartón",5.5,11,1],["R0455","2026-08-07","Loja","10mo","Orgánico",9.0,14,0],["R0456","2026-08-07","Machala","8vo","Plástico",3.8,21,0],["R0457","2026-08-07","Machala","9no","Plástico",5.4,26,0],["R0458","2026-08-07","Machala","1ro BGU","Plástico",5.1,23,0],["R0459","2026-08-07","Machala","9no","Vidrio",3.3,22,0],["R0460","2026-08-07","Machala","9no","Latas",2.6,35,1],["R0461","2026-08-07","Machala","8vo","Orgánico",8.6,8,1],["R0462","2026-08-14","Guayaquil","3ro BGU","Plástico",4.9,33,0],["R0463","2026-08-14","Guayaquil","8vo","Vidrio",1.6,34,1],["R0464","2026-08-14","Guayaquil","3ro BGU","Latas",2.3,33,1],["R0465","2026-08-14","Guayaquil","1ro BGU","Orgánico",10.0,null,0],["R0466","2026-08-14","Quito","1ro BGU","Papel y cartón",7.5,35,0],["R0467","2026-08-14","Quito","2do BGU","Vidrio",1.4,5,0],["R0468","2026-08-14","Quito","3ro BGU","Vidrio",1.9,14,0],["R0469","2026-08-14","Quito","8vo","Latas",0.1,21,0],["R0470","2026-08-14","Quito","9no","Latas",2.4,12,0],["R0471","2026-08-14","Cuenca","1ro BGU","Vidrio",0.9,34,0],["R0472","2026-08-14","Cuenca","3ro BGU","Vidrio",2.0,33,0],["R0473","2026-08-14","Cuenca","2do BGU","Orgánico",8.4,29,1],["R0474","2026-08-14","Portoviejo","9no","Plástico",7.6,13,0],["R0475","2026-08-14","Portoviejo","2do BGU","Papel y cartón",8.3,36,0],["R0476","2026-08-14","Portoviejo","2do BGU","Vidrio",2.4,20,1],["R0477","2026-08-14","Portoviejo","3ro BGU","Orgánico",11.2,40,0],["R0478","2026-08-14","Loja","3ro BGU","Plástico",5.5,21,1],["R0479","2026-08-14","Loja","10mo","Papel y cartón",6.3,20,0],["R0480","2026-08-14","Loja","1ro BGU","Vidrio",null,16,0],["R0481","2026-08-14","Loja","8vo","Latas",2.0,15,0],["R0482","2026-08-14","Machala","1ro BGU","Plástico",7.9,5,0],["R0483","2026-08-14","Machala","9no","Papel y cartón",6.5,31,0],["R0484","2026-08-14","Machala","9no","Vidrio",0.4,23,0],["R0485","2026-08-21","Guayaquil","8vo","Papel y cartón",7.5,37,0],["R0486","2026-08-21","Guayaquil","1ro BGU","Papel y cartón",7.4,14,0],["R0487","2026-08-21","Guayaquil","9no","Vidrio",1.9,38,1],["R0488","2026-08-21","Guayaquil","1ro BGU","Vidrio",2.3,8,1],["R0489","2026-08-21","Quito","8vo","Latas",2.8,27,1],["R0490","2026-08-21","Quito","2do BGU","Orgánico",11.2,36,1],["R0491","2026-08-21","Cuenca","3ro BGU","Plástico",4.1,7,1],["R0492","2026-08-21","Cuenca","3ro BGU","Papel y cartón",6.8,22,1],["R0493","2026-08-21","Cuenca","8vo","Vidrio",0.1,9,0],["R0494","2026-08-21","Cuenca","10mo","Vidrio",3.0,22,1],["R0495","2026-08-21","Cuenca","1ro BGU","Vidrio",1.9,31,1],["R0496","2026-08-21","Cuenca","3ro BGU","Vidrio",3.0,31,0],["R0497","2026-08-21","Cuenca","2do BGU","Orgánico",11.1,17,0],["R0498","2026-08-21","Portoviejo","2do BGU","Plástico",5.3,29,1],["R0499","2026-08-21","Portoviejo","8vo","Papel y cartón",8.2,16,0],["R0500","2026-08-21","Portoviejo","9no","Latas",1.0,25,1],["R0501","2026-08-21","Portoviejo","8vo","Orgánico",8.2,27,1],["R0502","2026-08-21","Portoviejo","3ro BGU","Orgánico",11.4,27,1],["R0503","2026-08-21","Loja","1ro BGU","Vidrio",3.5,11,1],["R0504","2026-08-21","Loja","2do BGU","Latas",1.4,15,1],["R0505","2026-08-21","Loja","10mo","Orgánico",12.6,29,1],["R0506","2026-08-21","Loja","2do BGU","Orgánico",7.9,5,0],["R0507","2026-08-21","Machala","8vo","Papel y cartón",5.7,34,0],["R0508","2026-08-21","Machala","9no","Papel y cartón",7.5,19,0],["R0509","2026-08-21","Machala","10mo","Papel y cartón",7.8,33,0],["R0510","2026-08-21","Machala","10mo","Vidrio",2.1,33,0],["R0511","2026-08-21","Machala","8vo","Orgánico",null,19,1],["R0512","2026-08-28","Guayaquil","8vo","Sin dato",5.4,10,0],["R0513","2026-08-28","Guayaquil","1ro BGU","Plástico",3.8,15,0],["R0514","2026-08-28","Guayaquil","3ro BGU","Plástico",3.6,16,1],["R0515","2026-08-28","Guayaquil","8vo","Papel y cartón",6.7,9,1],["R0516","2026-08-28","Guayaquil","3ro BGU","Papel y cartón",8.7,null,0],["R0517","2026-08-28","Guayaquil","9no","Vidrio",3.0,8,0],["R0518","2026-08-28","Guayaquil","1ro BGU","Latas",0.9,34,1],["R0519","2026-08-28","Guayaquil","3ro BGU","Orgánico",10.4,25,0],["R0520","2026-08-28","Quito","2do BGU","Latas",1.0,10,1],["R0521","2026-08-28","Quito","2do BGU","Orgánico",9.2,18,0],["R0522","2026-08-28","Cuenca","9no","Plástico",5.2,19,0],["R0523","2026-08-28","Cuenca","2do BGU","Plástico",5.5,8,0],["R0524","2026-08-28","Cuenca","3ro BGU","Plástico",5.2,14,0],["R0525","2026-08-28","Cuenca","10mo","Papel y cartón",null,33,1],["R0526","2026-08-28","Cuenca","10mo","Vidrio",2.1,11,1],["R0527","2026-08-28","Cuenca","2do BGU","Orgánico",12.3,12,1],["R0528","2026-08-28","Portoviejo","2do BGU","Plástico",2.8,20,1],["R0529","2026-08-28","Portoviejo","9no","Papel y cartón",7.2,11,1],["R0530","2026-08-28","Portoviejo","1ro BGU","Papel y cartón",8.7,39,0],["R0531","2026-08-28","Portoviejo","1ro BGU","Vidrio",4.7,9,0],["R0532","2026-08-28","Portoviejo","1ro BGU","Latas",1.1,null,1],["R0533","2026-08-28","Loja","10mo","Plástico",2.5,15,1],["R0534","2026-08-28","Loja","8vo","Vidrio",2.9,26,1],["R0535","2026-08-28","Loja","2do BGU","Vidrio",4.3,20,0],["R0536","2026-08-28","Loja","3ro BGU","Latas",1.8,23,0],["R0537","2026-08-28","Machala","9no","Plástico",6.0,18,0],["R0538","2026-08-28","Machala","9no","Papel y cartón",6.5,8,0],["R0539","2026-08-28","Machala","2do BGU","Papel y cartón",6.0,13,0],["R0540","2026-08-28","Machala","8vo","Latas",1.1,11,0],["R0541","2026-08-28","Machala","8vo","Orgánico",11.5,8,0],["R0542","2026-09-04","Guayaquil","3ro BGU","Plástico",8.1,38,1],["R0543","2026-09-04","Guayaquil","9no","Papel y cartón",9.3,null,0],["R0544","2026-09-04","Guayaquil","10mo","Vidrio",1.4,13,0],["R0545","2026-09-04","Guayaquil","2do BGU","Vidrio",3.5,23,0],["R0546","2026-09-04","Guayaquil","1ro BGU","Latas",3.5,6,0],["R0547","2026-09-04","Quito","10mo","Papel y cartón",8.5,30,1],["R0548","2026-09-04","Quito","8vo","Vidrio",4.6,32,0],["R0549","2026-09-04","Quito","9no","Latas",0.1,18,0],["R0550","2026-09-04","Quito","2do BGU","Latas",0.9,10,0],["R0551","2026-09-04","Quito","9no","Orgánico",9.6,6,0],["R0552","2026-09-04","Cuenca","2do BGU","Papel y cartón",5.6,26,0],["R0553","2026-09-04","Cuenca","1ro BGU","Vidrio",3.4,11,1],["R0554","2026-09-04","Cuenca","1ro BGU","Orgánico",12.9,10,1],["R0555","2026-09-04","Cuenca","3ro BGU","Orgánico",12.8,9,1],["R0556","2026-09-04","Portoviejo","9no","Plástico",6.7,25,0],["R0557","2026-09-04","Portoviejo","1ro BGU","Plástico",7.9,22,1],["R0558","2026-09-04","Portoviejo","8vo","Papel y cartón",8.1,36,0],["R0559","2026-09-04","Portoviejo","3ro BGU","Papel y cartón",9.0,27,1],["R0560","2026-09-04","Portoviejo","3ro BGU","Sin dato",1.6,10,1],["R0561","2026-09-04","Portoviejo","9no","Orgánico",10.2,30,1],["R0562","2026-09-04","Loja","8vo","Plástico",4.8,12,0],["R0563","2026-09-04","Loja","8vo","Papel y cartón",5.3,17,0],["R0564","2026-09-04","Loja","9no","Papel y cartón",10.2,34,1],["R0565","2026-09-04","Loja","1ro BGU","Vidrio",0.9,36,1],["R0566","2026-09-04","Loja","8vo","Latas",0.5,7,0],["R0567","2026-09-04","Loja","1ro BGU","Latas",0.7,5,1],["R0568","2026-09-04","Loja","1ro BGU","Orgánico",10.4,39,0],["R0569","2026-09-04","Loja","3ro BGU","Orgánico",9.5,40,1],["R0570","2026-09-04","Machala","8vo","Plástico",5.9,28,0],["R0571","2026-09-04","Machala","9no","Plástico",7.1,17,0],["R0572","2026-09-11","Guayaquil","8vo","Papel y cartón",8.2,29,0],["R0573","2026-09-11","Guayaquil","3ro BGU","Vidrio",2.8,35,0],["R0574","2026-09-11","Guayaquil","8vo","Latas",0.1,5,1],["R0575","2026-09-11","Guayaquil","1ro BGU","Latas",2.5,18,1],["R0576","2026-09-11","Guayaquil","2do BGU","Latas",0.1,12,1],["R0577","2026-09-11","Quito","9no","Vidrio",2.9,22,1],["R0578","2026-09-11","Quito","10mo","Vidrio",1.5,39,0],["R0579","2026-09-11","Quito","8vo","Latas",1.3,26,1],["R0580","2026-09-11","Quito","1ro BGU","Latas",2.0,35,1],["R0581","2026-09-11","Quito","2do BGU","Latas",2.4,12,1],["R0582","2026-09-11","Quito","9no","Orgánico",9.9,16,0],["R0583","2026-09-11","Quito","3ro BGU","Orgánico",13.1,40,0],["R0584","2026-09-11","Cuenca","8vo","Papel y cartón",9.9,31,1],["R0585","2026-09-11","Cuenca","10mo","Latas",0.1,31,0],["R0586","2026-09-11","Cuenca","1ro BGU","Latas",2.3,36,1],["R0587","2026-09-11","Portoviejo","9no","Plástico",4.3,11,1],["R0588","2026-09-11","Portoviejo","9no","Papel y cartón",8.1,17,1],["R0589","2026-09-11","Portoviejo","3ro BGU","Papel y cartón",8.1,37,0],["R0590","2026-09-11","Portoviejo","3ro BGU","Vidrio",0.1,34,0],["R0591","2026-09-11","Portoviejo","8vo","Latas",1.9,22,1],["R0592","2026-09-11","Portoviejo","2do BGU","Latas",2.6,10,1],["R0593","2026-09-11","Portoviejo","3ro BGU","Latas",1.0,34,1],["R0594","2026-09-11","Portoviejo","2do BGU","Orgánico",12.1,11,0],["R0595","2026-09-11","Loja","3ro BGU","Plástico",6.3,31,0],["R0596","2026-09-11","Loja","9no","Papel y cartón",4.9,29,0],["R0597","2026-09-11","Loja","1ro BGU","Papel y cartón",8.5,29,1],["R0598","2026-09-11","Loja","3ro BGU","Papel y cartón",6.8,24,0],["R0599","2026-09-11","Loja","10mo","Sin dato",2.2,6,0],["R0600","2026-09-11","Loja","2do BGU","Vidrio",4.2,5,1],["R0601","2026-09-11","Loja","10mo","Latas",0.1,29,1],["R0602","2026-09-11","Loja","1ro BGU","Orgánico",10.9,23,0],["R0603","2026-09-11","Loja","3ro BGU","Orgánico",8.6,20,1],["R0604","2026-09-11","Machala","2do BGU","Plástico",5.2,17,0],["R0605","2026-09-11","Machala","3ro BGU","Plástico",8.3,9,0],["R0606","2026-09-11","Machala","1ro BGU","Papel y cartón",8.1,31,1],["R0607","2026-09-11","Machala","1ro BGU","Vidrio",3.5,29,0],["R0608","2026-09-11","Machala","2do BGU","Latas",1.9,40,1],["R0609","2026-09-11","Machala","1ro BGU","Orgánico",11.5,33,0],["R0610","2026-09-18","Guayaquil","9no","Plástico",6.7,13,1],["R0611","2026-09-18","Guayaquil","10mo","Plástico",6.4,37,1],["R0612","2026-09-18","Guayaquil","1ro BGU","Papel y cartón",7.3,14,1],["R0613","2026-09-18","Guayaquil","9no","Vidrio",0.1,26,0],["R0614","2026-09-18","Quito","9no","Papel y cartón",7.5,13,1],["R0615","2026-09-18","Quito","8vo","Latas",0.6,19,1],["R0616","2026-09-18","Quito","3ro BGU","Latas",2.7,34,1],["R0617","2026-09-18","Cuenca","8vo","Plástico",8.3,22,1],["R0618","2026-09-18","Cuenca","2do BGU","Plástico",7.0,28,0],["R0619","2026-09-18","Cuenca","3ro BGU","Vidrio",0.6,11,0],["R0620","2026-09-18","Cuenca","8vo","Orgánico",11.4,8,0],["R0621","2026-09-18","Portoviejo","9no","Plástico",4.8,12,0],["R0622","2026-09-18","Portoviejo","3ro BGU","Plástico",3.3,28,0],["R0623","2026-09-18","Portoviejo","9no","Papel y cartón",7.8,23,1],["R0624","2026-09-18","Portoviejo","9no","Vidrio",1.7,18,1],["R0625","2026-09-18","Portoviejo","8vo","Orgánico",11.9,26,0],["R0626","2026-09-18","Loja","9no","Latas",1.3,6,1],["R0627","2026-09-18","Loja","10mo","Latas",2.5,7,0],["R0628","2026-09-18","Loja","1ro BGU","Orgánico",13.1,18,1],["R0629","2026-09-18","Loja","2do BGU","Orgánico",8.9,23,0],["R0630","2026-09-18","Machala","9no","Papel y cartón",7.5,30,0],["R0631","2026-09-18","Machala","2do BGU","Papel y cartón",9.2,9,0],["R0632","2026-09-18","Machala","8vo","Vidrio",2.3,10,1],["R0633","2026-09-18","Machala","3ro BGU","Vidrio",5.1,14,0],["R0634","2026-09-18","Machala","1ro BGU","Latas",0.1,39,1],["R0635","2026-09-18","Machala","3ro BGU","Latas",0.1,33,0],["R0636","2026-09-18","Machala","10mo","Orgánico",12.4,14,1]];
+
+const COLEGIO = {Portoviejo:"Colegio Brisas del Mar",Loja:"U.E. Valle Sur",Cuenca:"U.E. Río Tomebamba",
+  Guayaquil:"U.E. Los Ceibos",Machala:"Colegio Puerto Bonito",Quito:"Colegio Monte Verde"};
+const REGION = {Portoviejo:"Costa",Guayaquil:"Costa",Machala:"Costa",Quito:"Sierra",Cuenca:"Sierra",Loja:"Sierra"};
+const COORD = {Quito:[-78.4678,-0.1807],Portoviejo:[-80.4545,-1.0546],Guayaquil:[-79.9224,-2.1709],
+  Cuenca:[-79.0059,-2.9001],Machala:[-79.9554,-3.2581],Loja:[-79.2042,-3.9931]};
+const CURSOS = ["8vo","9no","10mo","1ro BGU","2do BGU","3ro BGU"];
+const MATERIALES = ["Orgánico","Papel y cartón","Plástico","Vidrio","Latas"];
+const MESES = ["May","Jun","Jul","Ago","Sep"], MESES_L = ["mayo","junio","julio","agosto","septiembre"];
+const RC = {Costa:[79,140,255], Sierra:[245,165,36], "Amazonía":[45,212,191]};
+const rgb = (c,a=1) => `rgba(${c.join(",")},${a})`;
+const MATC = {"Orgánico":"#2dd4bf","Papel y cartón":"#f5a524","Plástico":"#4f8cff","Vidrio":"#a78bfa","Latas":"#f472b6"};
+const INK = "#ededed", MUTED = "#8f8f8f", REST = "#2c2c2c";
+
+/* ---------- Utilidades ---------- */
+const rows = DATA.map(r => ({id:r[0], mes:+r[1].slice(5,7), ciudad:r[2], curso:r[3], material:r[4], kg:r[5]}));
+const withKg = rows.filter(r => r.kg !== null);
+const sum = a => a.reduce((s,x)=>s+x,0);
+const mean = a => a.length ? sum(a)/a.length : 0;
+const median = a => { if(!a.length) return 0; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
+const sd = a => { if(a.length<2) return 0; const m=mean(a); return Math.sqrt(sum(a.map(x=>(x-m)**2))/(a.length-1)); };
+function fmt(n, d=1){ const p = n.toFixed(d).split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"."); return d ? p[0]+","+p[1] : p[0]; }
+const kgOf = rs => rs.map(r=>r.kg);
+function stats(filter){ const rs = withKg.filter(filter), a = kgOf(rs); return {rs, sum:sum(a), count:a.length, mean:mean(a), median:median(a), sd:sd(a)}; }
+
+/* ---------- KPIs ---------- */
+const totalKg = sum(kgOf(withKg));
+const porCiudad = Object.keys(COORD).map(c=>({c, ...stats(r=>r.ciudad===c)})).sort((a,b)=>b.sum-a.sum);
+const porMaterial = MATERIALES.map(m=>({m, ...stats(r=>r.material===m)})).sort((a,b)=>b.sum-a.sum);
+const kpis = [
+  {l:"Total recolectado", v:fmt(totalKg,1), u:"kg", s:"suma de los 20 viernes"},
+  {l:"Registros limpios", v:fmt(rows.length,0), u:"", s:"de 644 originales, sin duplicados"},
+  {l:"Ciudad que más recolectó", v:fmt(porCiudad[0].sum,1), u:"kg", s:`<span class="dot" style="background:${rgb(RC[REGION[porCiudad[0].c]])}"></span>${porCiudad[0].c} · ${porCiudad[0].count} entregas`},
+  {l:"Promedio por entrega", v:fmt(mean(kgOf(withKg)),2), u:"kg", s:"mediana "+fmt(median(kgOf(withKg)),2)+" kg · desv. "+fmt(sd(kgOf(withKg)),2)},
+  {l:"Material más reciclado", v:Math.round(porMaterial[0].sum/totalKg*100), u:"%", s:`<span class="dot" style="background:${MATC[porMaterial[0].m]}"></span>${porMaterial[0].m} · ${fmt(porMaterial[0].sum,1)} kg`},
+];
+document.getElementById("kpis").innerHTML = kpis.map(k=>`<div class="kpi"><div class="lbl">${k.l}</div><div class="v">${k.v}<small>${k.u}</small></div><div class="s">${k.s}</div></div>`).join("");
+
+/* ---------- Páginas ---------- */
+const tabs = [...document.querySelectorAll("nav button")];
+function go(page){
+  tabs.forEach(t=>t.setAttribute("aria-selected", t.dataset.page===page));
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on", p.id==="p-"+page));
+  if(location.hash !== "#"+page) history.replaceState(null,"","#"+page);
+  if(page==="mapa") requestAnimationFrame(resize);
+  buildPage(page);
+}
+tabs.forEach(t=>t.addEventListener("click",()=>go(t.dataset.page)));
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ closeCity(); return; }
+  const i = tabs.findIndex(t=>t.getAttribute("aria-selected")==="true");
+  if(e.key==="ArrowRight") go(tabs[(i+1)%tabs.length].dataset.page);
+  if(e.key==="ArrowLeft") go(tabs[(i+tabs.length-1)%tabs.length].dataset.page);
+});
+
+/* ---------- Tablas ---------- */
+function table(head, body, maxIdx){
+  return `<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${body.map((r,i)=>`<tr class="${i===maxIdx?"max":""}">${r.map((c,j)=>`<td class="${j?"m":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+const cursoStats = CURSOS.map(c=>({c, ...stats(r=>r.curso===c)}));
+
+/* ---------- Gráficos (Chart.js) ---------- */
+const built = {};
+function chartDefaults(){
+  if(built.defaults) return; built.defaults = true;
+  Object.assign(Chart.defaults, {color:MUTED});
+  Chart.defaults.font.family = 'Inter,"Segoe UI",system-ui,Arial,sans-serif';
+  Chart.defaults.font.size = 12.5;
+  Chart.defaults.plugins.legend.labels.boxWidth = 8; Chart.defaults.plugins.legend.labels.boxHeight = 8;
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  Object.assign(Chart.defaults.plugins.tooltip, {backgroundColor:"rgba(0,0,0,.92)", borderColor:"rgba(255,255,255,.16)", borderWidth:1, padding:10, cornerRadius:8, titleColor:INK, bodyColor:INK});
+  Chart.defaults.animation.duration = 1100; Chart.defaults.animation.easing = "easeOutQuart";
+}
+const hair = {color:"rgba(255,255,255,.07)"};
+const valueLabels = { id:"valueLabels", afterDatasetsDraw(chart, _a, o){
+  if(!o || !o.on) return; const {ctx} = chart; ctx.save(); ctx.font = "500 12px "+'ui-monospace,Menlo,Consolas,monospace';
+  chart.data.datasets.forEach((ds,di)=>{ const mx = Math.max(...ds.data); chart.getDatasetMeta(di).data.forEach((el,i)=>{
+    ctx.fillStyle = ds.data[i]===mx ? "#fff" : MUTED; const t = o.fmt(ds.data[i]);
+    if(chart.options.indexAxis==="y"){ ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.fillText(t, el.x+10, el.y); }
+    else { ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(t, el.x, el.y-8); }
+  });}); ctx.restore();
+}};
+function buildPage(page){
+  const ok = typeof Chart!=="undefined"; if(ok) chartDefaults();
+  if(page==="ciudades" && !built.p1){ built.p1 = true;
+    document.getElementById("t1").innerHTML = `<div class="lbl" style="margin-bottom:14px">Detalle por ciudad</div>` +
+      table(["Ciudad","Total kg","Entregas","Prom.","Mediana"], porCiudad.map(d=>[`<span class="dot" style="background:${rgb(RC[REGION[d.c]])}"></span>${d.c}`, fmt(d.sum,1), d.count, fmt(d.mean,2), fmt(d.median,2)]), 0);
+    if(!ok) return fb("c1");
+    const vals = porCiudad.map(d=>+d.sum.toFixed(1));
+    new Chart(document.getElementById("c1"), { type:"bar", plugins:[valueLabels],
+      data:{ labels:porCiudad.map(d=>d.c), datasets:[{ data:vals, borderRadius:3, barPercentage:.55,
+        backgroundColor:porCiudad.map((d,i)=> i===0 ? "#fff" : rgb(RC[REGION[d.c]], .55)) }]},
+      options:{ indexAxis:"y", maintainAspectRatio:false, layout:{padding:{right:70}},
+        plugins:{legend:{display:false}, valueLabels:{on:true, fmt:v=>fmt(v,1)+" kg"},
+          tooltip:{callbacks:{label:c=>{const d=porCiudad[c.dataIndex]; return [` ${REGION[d.c]} · ${fmt(d.sum,1)} kg`,` ${d.count} entregas · prom. ${fmt(d.mean,2)} kg`];}}}},
+        scales:{ x:{display:false, beginAtZero:true}, y:{grid:{display:false}, border:{display:false}, ticks:{color:INK, font:{size:13.5}}}}}});
+  }
+  if(page==="cursos" && !built.p2){ built.p2 = true;
+    const vals = cursoStats.map(d=>+d.mean.toFixed(2)), mi = vals.indexOf(Math.max(...vals));
+    document.getElementById("t2").innerHTML = `<div class="lbl" style="margin-bottom:14px">Detalle por curso</div>` +
+      table(["Curso","Prom.","Mediana","Desv.","Entregas"], cursoStats.map(d=>[d.c, fmt(d.mean,2), fmt(d.median,2), fmt(d.sd,2), d.count]), mi);
+    if(!ok) return fb("c2");
+    new Chart(document.getElementById("c2"), { type:"bar", plugins:[valueLabels],
+      data:{ labels:CURSOS, datasets:[{ data:vals, borderRadius:3, barPercentage:.42, backgroundColor:vals.map((v,i)=>i===mi?"#fff":REST) }]},
+      options:{ maintainAspectRatio:false, layout:{padding:{top:26}},
+        plugins:{legend:{display:false}, valueLabels:{on:true, fmt:v=>fmt(v,2)},
+          tooltip:{callbacks:{label:c=>{const d=cursoStats[c.dataIndex]; return [` Promedio ${fmt(d.mean,2)} kg`,` Mediana ${fmt(d.median,2)} · desv. ${fmt(d.sd,2)}`];}}}},
+        scales:{ y:{beginAtZero:true, max:6, grid:hair, border:{display:false}, ticks:{maxTicksLimit:4}, title:{display:true, text:"kg por entrega"}},
+                 x:{grid:{display:false}, border:{color:"rgba(255,255,255,.16)"}, ticks:{color:INK}}}}});
+  }
+  if(page==="materiales" && !built.p3){ built.p3 = true;
+    const cities = porCiudad.map(d=>d.c);
+    document.getElementById("t3").innerHTML = `<div class="lbl" style="margin-bottom:14px">Detalle por material</div>` +
+      table(["Material","Total kg","% total","Prom."], porMaterial.map(d=>[`<span class="dot" style="background:${MATC[d.m]}"></span>${d.m}`, fmt(d.sum,1), fmt(d.sum/totalKg*100,1)+" %", fmt(d.mean,2)]), 0);
+    if(!ok) return fb("c3");
+    new Chart(document.getElementById("c3"), { type:"bar",
+      data:{ labels:cities, datasets:MATERIALES.map(m=>({ label:m, backgroundColor:MATC[m], borderColor:"#000", borderWidth:1.5, barPercentage:.55,
+        data:cities.map(c=>+sum(kgOf(withKg.filter(r=>r.ciudad===c && r.material===m))).toFixed(1)) }))},
+      options:{ indexAxis:"y", maintainAspectRatio:false,
+        plugins:{legend:{position:"top", align:"start", labels:{color:INK, padding:16}},
+          tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.x,1)} kg`}}},
+        scales:{ x:{stacked:true, grid:hair, border:{display:false}, ticks:{maxTicksLimit:6}}, y:{stacked:true, grid:{display:false}, border:{display:false}, ticks:{color:INK, font:{size:13.5}}}}}});
+  }
+}
+const fb = id => { document.getElementById(id).parentElement.innerHTML = '<div class="fallback">Conéctate a internet para cargar el gráfico (Chart.js).</div>'; };
+
+/* ---------- Mapa 3D (canvas) ---------- */
+let OUTLINE = [[-78.83,1.43],[-78.55,1.2],[-78.1,1],[-77.7,.83],[-77.4,.4],[-77,.3],[-76.6,.25],[-76.3,.15],[-75.85,.05],[-75.55,-.1],[-75.25,-.1],
+ [-75.2,-.95],[-75.45,-1.45],[-75.85,-1.7],[-76.35,-2.2],[-76.65,-2.57],[-77.2,-2.75],[-77.85,-3],[-78.2,-3.35],[-78.4,-3.75],[-78.55,-4.2],[-78.7,-4.55],
+ [-78.95,-4.95],[-79.25,-4.95],[-79.45,-4.55],[-79.8,-4.4],[-80.15,-4.3],[-80.45,-4.4],[-80.35,-3.95],[-80.3,-3.6],[-80.25,-3.45],[-80.12,-3.32],
+ [-80.05,-3.15],[-79.85,-2.75],[-79.8,-2.5],[-80.05,-2.55],[-80.25,-2.7],[-80.45,-2.55],[-80.75,-2.3],[-80.98,-2.2],[-80.85,-1.95],[-80.8,-1.6],
+ [-80.7,-1.3],[-80.8,-1.05],[-80.55,-.75],[-80.48,-.4],[-80.35,-.1],[-80.05,.25],[-80.05,.6],[-79.9,.85],[-79.6,.98],[-79.25,1.1],[-78.95,1.3]];
+const LINE_A = [[-78.55,1.8],[-78.6,1.3],[-78.9,.6],[-79.2,0],[-79.25,-.6],[-79.3,-1.3],[-79.4,-2],[-79.5,-2.6],[-79.75,-3.2],[-80,-3.7],[-80.2,-4.3],[-80.35,-5.3]];
+const LINE_B = [[-77.5,1.8],[-77.6,.9],[-77.7,.3],[-77.9,-.3],[-78.1,-1],[-78.3,-1.7],[-78.5,-2.4],[-78.6,-3],[-78.75,-3.6],[-78.85,-4.3],[-78.95,-5.3]];
+const REG_POLY = {Costa:[[-82,1.8],...LINE_A,[-82,-5.3]], Sierra:[...LINE_A,...[...LINE_B].reverse()], "Amazonía":[...LINE_B,[-74,-5.3],[-74,1.8]]};
+const REG_LABEL = {Costa:[-80.2,-1.65], Sierra:[-78.6,-1.35], "Amazonía":[-76.6,-1.3]};
+
+const cv = document.getElementById("map"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
+const LON0=-78.6, LAT0=-2.0, KX=Math.cos(LAT0*Math.PI/180);
+const P = ([lon,lat]) => [(lon-LON0)*KX, -(lat-LAT0)];
+let poly = OUTLINE.map(P);
+const regPoly = Object.fromEntries(Object.entries(REG_POLY).map(([k,v])=>[k,v.map(P)]));
+const lines = [LINE_A.map(P), LINE_B.map(P)];
+const PERSP = { top:{tilt:0, rot:0}, iso:{tilt:.95, rot:-.42}, low:{tilt:1.22, rot:-.18} };
+const view = {tilt:0, rot:0, zoom:.85, grow:0, px:0, py:0, sx:0};
+const target = {tilt:PERSP.iso.tilt, rot:PERSP.iso.rot, zoom:1, grow:1, px:0, py:0, sx:0};
+let orbit = false, spin = 0, metric = "sum", month = 0, selected = null, hover = null, W=0, H=0, dpr=1, hits = [], ctrlH = 56, last = performance.now();
+
+const cityStats = (c, m) => stats(r=>r.ciudad===c && (!m || r.mes===m));
+const values = () => Object.fromEntries(Object.keys(COORD).map(c=>[c, cityStats(c,month)[metric]]));
+function resize(){
+  const r = cv.getBoundingClientRect(); if(!r.width) return;
+  dpr = Math.min(window.devicePixelRatio||1, 2); W = r.width; H = r.height;
+  cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctrlH = document.querySelector(".bar-ctrl").offsetHeight;
+}
+function proj(x, y, z){
+  x -= view.px; y -= view.py;
+  const cr=Math.cos(view.rot), sr=Math.sin(view.rot), xr = x*cr - y*sr, yr = x*sr + y*cr;
+  const ct=Math.cos(view.tilt), st=Math.sin(view.tilt), top0 = ctrlH + 10, Ha = H - top0 - 70;
+  const S = Math.min(W/7.6, Ha/(6.5*ct + 2.4*st)) * view.zoom;
+  const lift = (1 - Math.min(1, Math.abs(view.px)+Math.abs(view.py))) * 0.95*S*st;
+  return {x: W/2 + view.sx + xr*S, y: top0 + Ha/2 + lift + yr*S*ct - z*S*st, d: yr, S, ct, st};
+}
+const pathOf = pts => { ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.closePath(); };
+const polyline = (pts, z=0) => { ctx.beginPath(); pts.forEach(([x,y],i)=>{ const p=proj(x,y,z); i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y); }); };
+
+/* Mapa de puntos: una malla de puntos dentro del país, coloreados por región */
+const inside = (pt, pts) => { let c = false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const [xi,yi]=pts[i],[xj,yj]=pts[j];
+  if(((yi>pt[1])!==(yj>pt[1])) && (pt[0] < (xj-xi)*(pt[1]-yi)/(yj-yi)+xi)) c = !c; } return c; };
+let dots = [];
+function buildDots(){
+  const xs = poly.map(p=>p[0]), ys = poly.map(p=>p[1]), step = 0.085; dots = [];
+  for(let y=Math.min(...ys); y<=Math.max(...ys); y+=step) for(let x=Math.min(...xs); x<=Math.max(...xs); x+=step){
+    const p = [x + ((Math.round(y/step)%2)?step/2:0), y];
+    if(!inside(p, poly)) continue;
+    const reg = Object.keys(regPoly).find(k=>inside(p, regPoly[k])) || "Sierra";
+    dots.push({x:p[0], y:p[1], reg});
+  }
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // retícula
+  ctx.lineWidth = 1;
+  for(let lon=-82; lon<=-74; lon+=1){ polyline([[lon,2.5],[lon,-6]].map(P)); ctx.strokeStyle = "rgba(255,255,255,.035)"; ctx.stroke(); }
+  for(let lat=2; lat>=-6; lat-=1){ polyline([[-82.5,lat],[-73.5,lat]].map(P)); ctx.strokeStyle = lat===0 ? "rgba(255,255,255,.12)" : "rgba(255,255,255,.035)"; ctx.stroke(); }
+  { const a = proj(...P([-73.9,0.06]),0); ctx.font = "500 10px ui-monospace,Menlo,Consolas,monospace"; ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.textAlign = "right"; ctx.fillText("LÍNEA EQUINOCCIAL · 0°", a.x, a.y-5); }
+
+  const vals = values(), maxV = Math.max(...Object.values(vals)) || 1;
+  const leader = Object.entries(vals).sort((a,b)=>b[1]-a[1])[0][0];
+  const cities = Object.keys(COORD).map(c=>{ const [x,y]=P(COORD[c]); return {c,x,y,v:vals[c],n:vals[c]/maxV}; });
+  const regTot = {Costa:0, Sierra:0}; Object.keys(COORD).forEach(c=>regTot[REGION[c]] += cityStats(c,month).sum);
+
+  // contorno + resplandor suave
+  const top = poly.map(([x,y])=>proj(x,y,0));
+  ctx.save(); pathOf(top); ctx.shadowColor = "rgba(79,140,255,.25)"; ctx.shadowBlur = 40; ctx.fillStyle = "rgba(255,255,255,.012)"; ctx.fill(); ctx.restore();
+  pathOf(top); ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 1; ctx.stroke();
+
+  // puntos: el "terreno" se eleva y se ilumina cerca de cada ciudad según su valor
+  const dsz = Math.max(.9, top[0].S*0.013), selReg = selected && REGION[selected];
+  const buckets = {};
+  dots.forEach(d=>{
+    let heat = 0; for(const c of cities){ const dx=d.x-c.x, dy=d.y-c.y; heat = Math.max(heat, c.n*Math.exp(-(dx*dx+dy*dy)/0.09)); }
+    heat *= view.grow;
+    const p = proj(d.x, d.y, heat*0.32);
+    const lvl = Math.min(4, Math.floor(heat*5)), dimR = selReg && d.reg!==selReg ? 1 : 0;
+    const key = d.reg+"|"+lvl+"|"+dimR; (buckets[key] ||= []).push(p.x, p.y, heat);
+  });
+  for(const key in buckets){
+    const [reg, lvl, dimR] = key.split("|"), arr = buckets[key], a = (0.32 + 0.17*lvl) * (dimR==="1" ? .35 : 1), r = dsz*(1 + 0.22*lvl);
+    ctx.fillStyle = lvl>=3 ? `rgba(${RC[reg].map(v=>Math.round(v+(255-v)*.45)).join(",")},${a})` : rgb(RC[reg], a);
+    ctx.beginPath(); for(let i=0;i<arr.length;i+=3){ ctx.moveTo(arr[i]+r, arr[i+1]); ctx.arc(arr[i], arr[i+1], r, 0, Math.PI*2); } ctx.fill();
+  }
+  // límites de región (finos, punteados)
+  ctx.save(); pathOf(top); ctx.clip(); ctx.setLineDash([2,5]); ctx.strokeStyle = "rgba(255,255,255,.22)"; lines.forEach(l=>{ polyline(l); ctx.stroke(); }); ctx.restore();
+  // nombres de región
+  Object.entries(REG_LABEL).forEach(([k,ll])=>{
+    const p = proj(...P(ll),0);
+    ctx.save(); ctx.translate(p.x,p.y); ctx.scale(1, Math.max(p.ct,.45)); ctx.textAlign = "center";
+    ctx.font = "600 10.5px ui-monospace,Menlo,Consolas,monospace"; ctx.letterSpacing = "3px"; ctx.fillStyle = rgb(RC[k], .95); ctx.fillText(k.toUpperCase(), 0, 0); ctx.letterSpacing = "0px";
+    ctx.font = "500 10px ui-monospace,Menlo,Consolas,monospace"; ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.fillText(k==="Amazonía" ? "sin colegios" : fmt(regTot[k],1)+" kg", 0, 14);
+    ctx.restore();
+  });
+
+  // haces de luz (spikes) por ciudad
+  const order = cities.map(o=>({...o, base:proj(o.x,o.y,0)})).sort((a,b)=>a.base.d-b.base.d);
+  hits = []; const labels = []; const now = performance.now();
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  order.forEach(o=>{
+    const b = o.base, h = o.n*2.1*view.grow/Math.sqrt(Math.max(1,view.zoom)), t = proj(o.x,o.y,h), isLead = o.c===leader, isSel = o.c===selected, isHov = o.c===hover;
+    const dim = (selected && !isSel) || (hover && !isHov && !selected) ? .25 : 1, c = isLead ? [255,255,255] : RC[REGION[o.c]];
+    const w = Math.max(3, b.S*0.055);
+    // halo en el suelo
+    const halo = ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,w*5); halo.addColorStop(0,rgb(c,.55*dim)); halo.addColorStop(1,rgb(c,0));
+    ctx.save(); ctx.translate(b.x,b.y); ctx.scale(1, Math.max(b.ct,.25)); ctx.translate(-b.x,-b.y);
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(b.x,b.y,w*5,0,Math.PI*2); ctx.fill();
+    // anillo que late
+    const k = (((now/1600) + o.x*0.37) % 1 + 1) % 1; ctx.beginPath(); ctx.arc(b.x,b.y,w*(1.4+ (isSel?7:4.5)*k),0,Math.PI*2); ctx.strokeStyle = rgb(c,(isSel?.8:.35)*(1-k)*dim); ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.restore();
+    // haz: triángulo afilado con degradado que se desvanece hacia arriba
+    if(b.st > .04){
+      const g = ctx.createLinearGradient(b.x,b.y,t.x,t.y); g.addColorStop(0,rgb(c,.95*dim)); g.addColorStop(.7,rgb(c,.45*dim)); g.addColorStop(1,rgb(c,.08*dim));
+      ctx.beginPath(); ctx.moveTo(b.x-w/2,b.y); ctx.lineTo(t.x,t.y); ctx.lineTo(b.x+w/2,b.y); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+      ctx.save(); ctx.filter = "blur(6px)"; ctx.globalAlpha = .55*dim; ctx.fill(); ctx.restore();
+    }
+    // punto superior
+    ctx.beginPath(); ctx.arc(t.x,t.y, isSel||isHov ? 3.6 : 2.6, 0, Math.PI*2); ctx.fillStyle = rgb([255,255,255], dim); ctx.shadowColor = rgb(c,1); ctx.shadowBlur = 14; ctx.fill(); ctx.shadowBlur = 0;
+    if(b.st <= .04){ const rr = w*(1 + 2.6*o.n); ctx.beginPath(); ctx.arc(b.x,b.y,rr,0,Math.PI*2); ctx.strokeStyle = rgb(c,.7*dim); ctx.lineWidth = 1; ctx.stroke(); }
+    labels.push({o,t,isLead,dim});
+    hits.push({c:o.c, x0:Math.min(b.x,t.x)-w*3, x1:Math.max(b.x,t.x)+90, y0:t.y-50, y1:b.y+w*3});
+  });
+  ctx.restore();
+  // etiquetas con línea guía
+  labels.forEach(({o,t,isLead,dim})=>{
+    const y1 = t.y - 8, y2 = y1 - 20; ctx.globalAlpha = dim;
+    ctx.beginPath(); ctx.moveTo(t.x, y1); ctx.lineTo(t.x, y2); ctx.strokeStyle = "rgba(255,255,255,.3)"; ctx.lineWidth = 1; ctx.stroke();
+    const val = metric==="count" ? fmt(o.v,0) : fmt(o.v, metric==="mean"?2:1), unit = metric==="count" ? " entregas" : " kg", name = o.c.toUpperCase();
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = "500 10px ui-monospace,Menlo,Consolas,monospace"; ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillText(name, t.x+6, y2+2);
+    const nw = ctx.measureText(name).width;
+    ctx.font = "600 14px Inter,Segoe UI,system-ui,Arial"; ctx.fillStyle = isLead ? "#fff" : "rgba(237,237,237,.85)"; ctx.fillText(val, t.x+6, y2+19);
+    const vw = ctx.measureText(val).width; ctx.font = "400 11px Inter,Segoe UI,system-ui,Arial"; ctx.fillStyle = MUTED; ctx.fillText(unit, t.x+6+vw, y2+19);
+    if(isLead){ const bx = t.x+12+nw, by = y2-8; ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.beginPath(); ctx.roundRect(bx,by,38,13,3); ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.font = "600 8.5px ui-monospace,Menlo,Consolas,monospace"; ctx.fillText("MAYOR", bx+5, by+9.5); }
+    ctx.globalAlpha = 1;
+  });
+  // norte
+  const n0 = proj(-3,0,0), n1 = proj(-3,-.5,0), ang = Math.atan2(n1.y-n0.y, n1.x-n0.x);
+  ctx.save(); ctx.translate(W-34, ctrlH+30); ctx.rotate(ang+Math.PI/2);
+  ctx.beginPath(); ctx.arc(0,0,13,0,Math.PI*2); ctx.strokeStyle = "rgba(255,255,255,.2)"; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,-9); ctx.lineTo(4,4); ctx.lineTo(0,1.5); ctx.lineTo(-4,4); ctx.closePath(); ctx.fillStyle = INK; ctx.fill();
+  ctx.restore();
+}
+
+/* Animación fluida: suavizado exponencial independiente de los fps + inercia */
+function tick(now){
+  const dt = Math.min(.05, (now-last)/1000); last = now;
+  if(orbit && !drag && !selected) target.rot += dt*0.16;
+  if(!drag && Math.abs(spin) > 1e-4){ target.rot += spin; spin *= Math.pow(.04, dt); }
+  const k = 1 - Math.exp(-dt*5.2);
+  if(shot){ // plano de cámara coreografiado
+    const t = Math.min(1, (now - shot.t0)/shot.dur), f = shot.from, to = shot.to;
+    for(const p in shot.curve) view[p] = shot.curve[p](t, f[p], to[p]);
+    if(t >= 1){ Object.assign(view, to); shot = null; }
+  } else {
+    for(const p of ["tilt","rot","zoom","px","py","sx"]) view[p] += (target[p]-view[p]) * k;
+    if(selected && !drag) target.rot += dt*0.025;   // deriva lenta, como cámara en grúa
+  }
+  view.grow += (target.grow-view.grow) * (1-Math.exp(-dt*3));
+  draw(); requestAnimationFrame(tick);
+}
+
+/* ---------- Selección dinámica ---------- */
+const detail = document.getElementById("detail");
+/* Curvas de animación */
+const E = {
+  inOutCubic: t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2,
+  inOutQuint: t => t<.5 ? 16*t**5 : 1-Math.pow(-2*t+2,5)/2,
+  inOutSine: t => -(Math.cos(Math.PI*t)-1)/2,
+  outExpo: t => t===1 ? 1 : 1-Math.pow(2,-10*t),
+};
+const lerp = (a,b,t) => a+(b-a)*t, clamp01 = t => Math.max(0,Math.min(1,t));
+let shot = null;
+function play(to, dur, opts={}){
+  const from = {...view}; to = {...from, ...to}; delete from.grow; delete to.grow;
+  const arc = opts.arc ?? .18, dip = opts.dip ?? .14, delay = opts.delay ?? .12;
+  shot = { t0: performance.now(), dur, from, to, curve: {
+    // la cámara primero se aleja un poco (anticipación) y luego entra
+    zoom: (t,a,b) => lerp(a,b,E.inOutQuint(t)) * (1 - dip*Math.sin(Math.PI*clamp01(t*1.5))),
+    // sube en arco y baja hacia el ángulo final
+    tilt: (t,a,b) => Math.max(0, lerp(a,b,E.inOutCubic(t)) - arc*Math.sin(Math.PI*t)),
+    rot:  (t,a,b) => lerp(a,b,E.inOutSine(t)),
+    px:   (t,a,b) => lerp(a,b,E.inOutQuint(clamp01((t-delay)/(1-delay)))),
+    py:   (t,a,b) => lerp(a,b,E.inOutQuint(clamp01((t-delay)/(1-delay)))),
+    sx:   (t,a,b) => lerp(a,b,E.inOutCubic(clamp01((t-.25)/.75))),
+  }};
+  Object.assign(target, to);
+}
+const dms = (v, pos, neg) => { const a = Math.abs(v), d = Math.floor(a), m = Math.round((a-d)*60); return `${d}°${String(m).padStart(2,"0")}′${v<0?neg:pos}`; };
+const stageEl = document.getElementById("stage"), tcard = document.getElementById("tcard");
+let timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+function titleCard(c){
+  const s = cityStats(c, month), [lon,lat] = COORD[c];
+  tcard.className = "tcard";
+  tcard.innerHTML = `<div class="k">${REGION[c]} · ${dms(lat,"N","S")} ${dms(lon,"E","O")}</div>
+    <div class="n">${[...c].map((ch,i)=>`<span style="transition-delay:${.25+i*.045}s">${ch}</span>`).join("")}</div>
+    <div class="v" style="transition-delay:${.5+c.length*.045}s"><i style="transition-delay:${.5+c.length*.045}s"></i>${fmt(s.sum,1)} KG · ${s.count} ENTREGAS</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>tcard.classList.add("on")));
+  later(()=>tcard.classList.add("out"), 3400);
+}
+function openCity(c){
+  timers.forEach(clearTimeout); timers = [];
+  const first = !selected; selected = c; spin = 0; orbit = false; setPersp(null);
+  const [x,y] = P(COORD[c]);
+  // giro de cámara: rodea la ciudad unos 35° y baja a un ángulo de cine
+  const r1 = view.rot + (first ? .6 : .35) * (x < 0 ? 1 : -1);
+  play({px:x, py:y, zoom:2.05, tilt:1.08, rot:r1, sx: W>760 ? -Math.min(200, W*.21) : 0}, first ? 2600 : 1900, {arc: first?.2:.1, dip: first?.16:.06});
+  stageEl.classList.add("cine"); detail.classList.remove("open");
+  titleCard(c); renderRank();
+  later(()=>{ renderDetail(); detail.classList.add("open"); }, first ? 1500 : 1000);
+}
+function closeCity(){
+  if(!selected) return; timers.forEach(clearTimeout); timers = [];
+  selected = null; detail.classList.remove("open"); tcard.classList.add("out");
+  stageEl.classList.remove("cine");
+  play({px:0, py:0, sx:0, zoom:1, tilt:PERSP.iso.tilt, rot:view.rot - .5}, 2000, {arc:-.12, dip:-.06, delay:0});
+  setPersp("iso"); renderRank();
+}
+
+/* Interacción */
+let drag = null;
+cv.addEventListener("pointerdown", e=>{ if(shot){ for(const p of ["tilt","rot","zoom","px","py","sx"]) target[p] = view[p]; shot = null; } drag = {x:e.clientX, y:e.clientY, lx:e.clientX, rot:target.rot, tilt:target.tilt, moved:false}; spin = 0; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e=>{
+  const r = cv.getBoundingClientRect(), mx = e.clientX-r.left, my = e.clientY-r.top;
+  if(drag){
+    const dx = e.clientX-drag.x, dy = e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>4){ drag.moved = true; setPersp(null); }
+    spin = (e.clientX-drag.lx)*0.008*0.25; drag.lx = e.clientX;
+    target.rot = drag.rot + dx*0.008; target.tilt = Math.max(0, Math.min(1.3, drag.tilt + dy*0.006));
+  }
+  const h = hits.slice().reverse().find(b=>mx>=b.x0&&mx<=b.x1&&my>=b.y0&&my<=b.y1);
+  hover = h ? h.c : null; cv.style.cursor = drag&&drag.moved ? "grabbing" : (hover ? "pointer" : "grab");
+  if(hover && !drag && hover!==selected){ const s = cityStats(hover, month);
+    tip.innerHTML = `${hover} <span class="mono">· ${REGION[hover]} · ${fmt(s.sum,1)} kg · clic para abrir</span>`;
+    tip.style.left = mx+"px"; tip.style.top = my+"px"; tip.style.opacity = 1; } else tip.style.opacity = 0;
+});
+cv.addEventListener("pointerup", ()=>{ if(drag && !drag.moved){ spin = 0; hover ? (hover===selected ? closeCity() : openCity(hover)) : closeCity(); } drag = null; });
+cv.addEventListener("pointerleave", ()=>{ hover = null; tip.style.opacity = 0; });
+cv.addEventListener("wheel", e=>{ e.preventDefault(); target.zoom = Math.max(.6, Math.min(3, target.zoom * (e.deltaY<0?1.08:0.93))); }, {passive:false});
+window.addEventListener("resize", resize);
+
+function setPersp(v){
+  document.querySelectorAll("#view button").forEach(b=>b.classList.toggle("on", b.dataset.v===v || (b.dataset.v==="orbit" && orbit)));
+}
+document.querySelectorAll("#view button").forEach(b=>b.addEventListener("click",()=>{
+  const v = b.dataset.v;
+  if(v==="orbit"){ orbit = !orbit; if(orbit && target.tilt<.05){ target.tilt = PERSP.iso.tilt; } setPersp(orbit ? "orbit" : null); return; }
+  orbit = false; spin = 0; shot = null; target.tilt = PERSP[v].tilt;
+  const turns = Math.round((target.rot - PERSP[v].rot)/(2*Math.PI)); target.rot = PERSP[v].rot + turns*2*Math.PI;
+  if(!selected) target.zoom = 1; setPersp(v);
+}));
+document.querySelectorAll("#metric button").forEach(b=>b.addEventListener("click",()=>{
+  metric = b.dataset.m; document.querySelectorAll("#metric button").forEach(x=>x.classList.toggle("on",x===b));
+  view.grow = .1; renderHud();
+}));
+const mBox = document.getElementById("months");
+mBox.innerHTML = ['<button data-mes="0" class="on">Todo</button>'].concat(MESES.map((m,i)=>`<button data-mes="${i+5}">${m}</button>`)).join("");
+mBox.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  month = +b.dataset.mes; mBox.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  view.grow = .1; renderHud(); if(selected) renderDetail(true);
+}));
+
+/* ---------- Panel de detalle ---------- */
+let mini = null;
+function renderDetail(refresh){
+  const c = selected, s = cityStats(c, month), col = rgb(RC[REGION[c]]);
+  const all = Object.keys(COORD).map(x=>({c:x, v:cityStats(x,month).sum})).sort((a,b)=>b.v-a.v);
+  const pos = all.findIndex(d=>d.c===c)+1, tot = sum(all.map(d=>d.v)), avg = tot/6, diff = s.sum-avg;
+  const mats = MATERIALES.map(m=>({m, v:sum(kgOf(s.rs.filter(r=>r.material===m)))})).sort((a,b)=>b.v-a.v);
+  const cur = CURSOS.map(k=>({k, v:sum(kgOf(s.rs.filter(r=>r.curso===k)))})).sort((a,b)=>b.v-a.v)[0];
+  const per = month ? MESES_L[month-5] : "mayo – septiembre";
+  if(mini){ mini.destroy(); mini = null; }
+  detail.innerHTML = `
+    <div class="dh"><div><div class="lbl"><span class="dot" style="background:${col}"></span>${REGION[c]} · #${pos} de 6 · ${per}</div><h3>${c}</h3><div class="meta">${COLEGIO[c]}</div></div>
+      <button class="x" aria-label="Cerrar y alejar">✕</button></div>
+    <div><div class="lbl">Kilos recolectados</div><div class="big">${fmt(s.sum,1)}<small>kg · ${fmt(s.sum/tot*100,1)} % del total</small></div>
+      <div class="cmp"><b>${diff>=0?"+":"−"}${fmt(Math.abs(diff),1)} kg</b> ${diff>=0?"sobre":"bajo"} el promedio de las seis ciudades (${fmt(avg,1)} kg).</div>
+      <div class="kv"><div><div class="lbl">Entregas</div><div class="v">${s.count}</div></div><div><div class="lbl">Promedio</div><div class="v">${fmt(s.mean,2)} kg</div></div>
+      <div><div class="lbl">Mediana</div><div class="v">${fmt(s.median,2)} kg</div></div><div><div class="lbl">Desv. estándar</div><div class="v">${fmt(s.sd,2)} kg</div></div></div></div>
+    <div><div class="lbl" style="margin-bottom:8px">Materiales</div>${mats.map((d,i)=>`<div class="mbar${i===0?" top":""}"><span>${d.m}</span><div class="t"><i data-w="${mats[0].v?d.v/mats[0].v*100:0}" style="background:${MATC[d.m]}"></i></div><span>${fmt(d.v,1)} kg</span></div>`).join("")}</div>
+    <div><div class="lbl">Kilos por mes</div><div class="mini"><canvas id="mini"></canvas></div></div>
+    <div><div class="lbl">Curso que más recicló</div><div class="cmp" style="margin-top:8px"><b>${cur.k}</b> · ${fmt(cur.v,1)} kg</div></div>`;
+  detail.querySelector(".x").addEventListener("click", closeCity);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>detail.querySelectorAll(".mbar i").forEach(i=>i.style.width = i.dataset.w+"%")));
+  if(typeof Chart==="undefined") return; chartDefaults();
+  const mv = MESES.map((_,i)=>+cityStats(c,i+5).sum.toFixed(1)), mx = Math.max(...mv);
+  mini = new Chart(document.getElementById("mini"), { type:"bar",
+    data:{ labels:MESES, datasets:[{ data:mv, borderRadius:2, barPercentage:.45,
+      backgroundColor:mv.map((v,i)=> v===mx ? "#fff" : (month===i+5 ? col : REST)) }]},
+    options:{ maintainAspectRatio:false, animation:{duration:refresh?400:1000, delay:refresh?0:400},
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.parsed.y,1)} kg`}}},
+      scales:{ y:{beginAtZero:true, grid:hair, border:{display:false}, ticks:{maxTicksLimit:3, font:{size:10.5}}}, x:{grid:{display:false}, border:{color:"rgba(255,255,255,.16)"}, ticks:{font:{size:10.5}}}}}});
+}
+
+/* ---------- HUD lateral ---------- */
+function renderRank(){
+  const list = Object.keys(COORD).map(c=>({c, v:cityStats(c,month)[metric]})).sort((a,b)=>b.v-a.v), mx = list[0].v;
+  const unit = v => metric==="count" ? fmt(v,0) : fmt(v, metric==="mean"?2:1)+" kg";
+  document.getElementById("rankTitle").textContent = "Ranking · " + {sum:"total kg", count:"entregas", mean:"promedio"}[metric] + (month ? " · "+MESES[month-5] : "");
+  const box = document.getElementById("rank");
+  box.innerHTML = list.map((d,i)=>`<button class="rk${i===0?" lead":""}${d.c===selected?" sel":""}" data-c="${d.c}">
+    <span class="n">${String(i+1).padStart(2,"0")}</span><span class="c"><span class="dot" style="background:${rgb(RC[REGION[d.c]])}"></span>${d.c}${i===0?'<span class="badge">MAYOR</span>':""}</span>
+    <span class="k">${unit(d.v)}</span><span class="track"><i style="width:${d.v/mx*100}%;background:${i===0?"#fff":rgb(RC[REGION[d.c]],.6)}"></i></span></button>`).join("");
+  box.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=> b.dataset.c===selected ? closeCity() : openCity(b.dataset.c)));
+}
+function renderHud(){
+  renderRank();
+  const rs = {Costa:0, Sierra:0}; Object.keys(COORD).forEach(c=>rs[REGION[c]] += cityStats(c,month).sum);
+  const tot = rs.Costa + rs.Sierra;
+  document.getElementById("regions").innerHTML =
+    ["Costa","Sierra"].map(k=>`<div class="regrow"><span><span class="dot" style="background:${rgb(RC[k])}"></span>${k}</span><span class="mono">${fmt(rs[k],1)} kg</span><small>${k==="Costa"?"Portoviejo, Guayaquil, Machala":"Quito, Cuenca, Loja"} · ${fmt(rs[k]/tot*100,1)} %</small></div>`).join("") +
+    `<div class="regrow"><span><span class="dot" style="background:${rgb(RC["Amazonía"])}"></span>Amazonía</span><span class="mono" style="color:var(--dim)">—</span><small>Sin colegios en los datos</small></div>`;
+  const txt = {sum:"La altura de cada columna es el <b>total de kilos</b>.", count:"La altura es el <b>número de entregas</b>: Portoviejo es la más constante.", mean:"La altura es el <b>promedio por entrega</b>: aquí Cuenca supera a Portoviejo."}[metric];
+  document.getElementById("legend").innerHTML = `${txt} El color indica la región y el blanco marca el valor mayor. Prueba <b>Ago</b>: Quito cae a 47,5 kg.`;
+}
+
+/* Contorno oficial (Natural Earth vía world-atlas) si hay internet */
+async function loadOutline(){
+  try{
+    if(typeof topojson==="undefined") return;
+    const ctl = new AbortController(); setTimeout(()=>ctl.abort(), 6000);
+    const w = await (await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json",{signal:ctl.signal})).json();
+    const f = topojson.feature(w, w.objects.countries).features.find(x=>String(x.id)==="218");
+    if(!f) return;
+    const polys = f.geometry.type==="Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const area = ring => Math.abs(ring.reduce((s,p,i)=>{const q=ring[(i+1)%ring.length]; return s+p[0]*q[1]-q[0]*p[1];},0));
+    const ring = polys.map(p=>p[0]).sort((a,b)=>area(b)-area(a))[0];
+    if(ring && ring.length>10){ poly = ring.slice(0,-1).map(P); buildDots(); const f2 = document.getElementById("foot"); f2.innerHTML = f2.innerHTML.replace("Contorno y regiones simplificados.","Contorno: Natural Earth. Regiones aproximadas."); }
+  }catch(e){}
+}
+
+/* Inicio */
+buildDots(); resize(); renderHud(); loadOutline();
+Object.assign(view, {tilt:.05, rot:.9, zoom:.62, px:0, py:0, sx:0});
+requestAnimationFrame(t=>{ last = t; play({tilt:PERSP.iso.tilt, rot:PERSP.iso.rot, zoom:1}, 3200, {arc:0, dip:0, delay:0}); tick(t); });
+const start = (location.hash||"#mapa").slice(1); if(start!=="mapa" && document.getElementById("p-"+start)) go(start);
+</script>
+</body>
+</html>
